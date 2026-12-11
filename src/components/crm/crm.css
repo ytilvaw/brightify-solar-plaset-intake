@@ -1,0 +1,14 @@
+/*
+ * store.css and design-landing.css ship an unlayered global `button` reset. Unlayered
+ * CSS beats Tailwind's layered utilities, which strips CRM buttons of their styling.
+ * Hand buttons back to the Tailwind layers, scoped to the CRM only.
+ */
+.crm-root button {
+  all: revert-layer;
+}
+.crm-root button:not(:disabled) {
+  cursor: pointer;
+}
+.crm-root button:disabled {
+  cursor: not-allowed;
+}

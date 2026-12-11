@@ -60,6 +60,17 @@ This avoids pushing large multipart form bodies through a single serverless func
 
 The project expects `BLOB_READ_WRITE_TOKEN` in local development. In Vercel, attach a Blob store to the project and Vercel will inject the variable automatically.
 
+### CRM (`/crm`)
+
+A lightweight lead CRM lives at `/crm`, backed by Neon Postgres (`DATABASE_URL`).
+
+- `src/lib/crm/` is the shared service layer (`leads.ts`), schema bootstrap (`db.ts`, idempotent `ensureSchema`), auth (`auth.ts`) and shared types.
+- `api/crm/[...path].ts` is the single REST function for the UI (kept to one function to stay under Vercel's function limit).
+- `api/intake.ts` and `api/roof.ts` call `captureLead()` so every web enquiry is logged (best effort, no-op without `DATABASE_URL`).
+- Auth: `CRM_ACCESS_KEY` (falls back to `ADMIN_ACCESS_KEY`) exchanged for an httpOnly cookie.
+- Frontend in `src/components/crm/`. `crm.css` hands buttons back to Tailwind because `store.css`/`design-landing.css` contain an unlayered global `button` reset.
+- Planned next: Resend follow-up sending + daily digest, quote builder/PDF, MCP server at `api/mcp.ts` (`CRM_MCP_TOKEN`).
+
 ## Development Commands
 
 ```bash

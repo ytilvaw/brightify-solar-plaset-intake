@@ -3,6 +3,8 @@ import { put } from '@vercel/blob'
 import { Resend } from 'resend'
 import { z } from 'zod'
 
+import { captureLead } from '../src/lib/crm/leads'
+
 const fileFields = [
   { name: 'mainPanelPhoto', label: 'Main Panel' },
   { name: 'frontHousePhoto', label: 'Front of House' },
@@ -246,6 +248,30 @@ export async function POST(request: Request) {
     } catch (manifestError) {
       console.error('failed to save intake manifest to blob', manifestError)
     }
+
+    // Log the enquiry in the CRM (best effort; never blocks the submission).
+    await captureLead({
+      channel: 'web_form',
+      company: payload.companyName,
+      email: payload.email,
+      name: payload.contactName,
+      phone: payload.phone,
+      requesterType: payload.requesterType,
+      siteAddress: payload.siteAddress,
+      sourceRef: submissionId,
+      summary: [
+        payload.desiredSystemSize && `${payload.desiredSystemSize} panels`,
+        payload.solarPanel,
+        payload.inverter,
+        payload.battery,
+        payload.racking,
+        payload.roofType && `${payload.roofType} roof`,
+        payload.mainPanelRating && `${payload.mainPanelRating} main panel`,
+        payload.notes,
+      ]
+        .filter(Boolean)
+        .join(' · '),
+    })
 
     let emailSent = false
 

@@ -40,6 +40,14 @@
       "destination": "/"
     },
     {
+      "source": "/crm",
+      "destination": "/"
+    },
+    {
+      "source": "/crm/(.*)",
+      "destination": "/"
+    },
+    {
       "source": "/orders",
       "destination": "/"
     },

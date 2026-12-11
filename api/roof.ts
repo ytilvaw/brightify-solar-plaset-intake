@@ -2,6 +2,8 @@ import { createHmac } from 'node:crypto'
 import { Resend } from 'resend'
 import { z } from 'zod'
 
+import { captureLead } from '../src/lib/crm/leads'
+
 const optionalTextSchema = z.string().max(1200).default('')
 const optionalShortTextSchema = z.string().max(80).default('')
 const optionalEmailSchema = z
@@ -84,6 +86,20 @@ export async function POST(request: Request) {
       `${requestUrl.protocol}//${requestUrl.host}`
     const requestId = `roof_${Date.now()}_${crypto.randomUUID().slice(0, 8)}`
     const submittedAt = new Date().toISOString()
+    await captureLead({
+      channel: 'roof_tool',
+      email: payload.customerEmail,
+      name: 'Roof evaluation request',
+      siteAddress: payload.siteAddress,
+      sourceRef: requestId,
+      summary: [
+        payload.desiredPanelCount && `${payload.desiredPanelCount} panels`,
+        payload.panelSize,
+        payload.notes,
+      ]
+        .filter(Boolean)
+        .join(' · '),
+    })
     const panelSpecUrl = payload.panelSpecAttachment
       ? buildUploadViewerLink(appBaseUrl, payload.panelSpecAttachment.pathname)
       : ''

@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/react'
 import AdminPage from './components/AdminPage'
+import CrmApp from './components/crm/CrmApp'
 import OrdersPage from './components/OrdersPage'
 import DesignLandingPage from './components/DesignLandingPage'
 import IntakeSinglePage from './components/IntakeSinglePage'
@@ -77,6 +78,10 @@ export default function App() {
         <SpeedInsights />
       </>
     )
+  }
+
+  if (window.location.pathname.startsWith('/crm')) {
+    return <CrmApp />
   }
 
   if (window.location.pathname.startsWith('/admin')) {
