@@ -85,6 +85,7 @@ const BLANK: FormState = {
 }
 
 function loadSaved(): FormState | null {
+  if (typeof localStorage === 'undefined') return null
   try {
     const raw = localStorage.getItem(STORE_KEY)
     if (!raw) return null
@@ -183,16 +184,22 @@ function Confirmation({ form, onReset }: {
 type PaymentSession = { paid: boolean; tierLabel: string; amount: number }
 
 export default function IntakeSinglePage() {
-  const [form, setForm] = useState<FormState>(() => loadSaved() ?? BLANK)
+  const [form, setForm] = useState<FormState>(BLANK)
+  const [formReady, setFormReady] = useState(false)
   const [done, setDone] = useState(false)
   const [status, setStatus] = useState<'idle' | 'submitting' | 'error'>('idle')
   const [error, setError] = useState<string | null>(null)
 
   // Stripe session from redirect
-  const [stripeSessionId] = useState<string | null>(() => {
+  const [stripeSessionId, setStripeSessionId] = useState<string | null>(null)
+
+  useEffect(() => {
+    const saved = loadSaved()
+    if (saved) setForm(saved)
     const p = new URLSearchParams(window.location.search)
-    return p.get('session_id')
-  })
+    setStripeSessionId(p.get('session_id'))
+    setFormReady(true)
+  }, [])
   const [payment, setPayment] = useState<PaymentSession | null>(null)
   const [paymentErr, setPaymentErr] = useState<string | null>(null)
 
@@ -235,8 +242,9 @@ export default function IntakeSinglePage() {
 
   // persist form
   useEffect(() => {
+    if (!formReady) return
     try { localStorage.setItem(STORE_KEY, JSON.stringify({ form })) } catch { /* ignore */ }
-  }, [form])
+  }, [form, formReady])
 
   // cleanup blur timer
   useEffect(() => {

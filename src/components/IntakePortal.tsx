@@ -102,15 +102,6 @@ const BLANK: FormState = {
 
 const STORE_KEY = 'brightify-intake-v2'
 
-function loadSaved(): FormState | null {
-  try {
-    const raw = localStorage.getItem(STORE_KEY)
-    if (!raw) return null
-    const data = JSON.parse(raw) as { form?: Partial<FormState> }
-    return { ...BLANK, ...data.form, photos: { msp: [], roof: [], attic: [], site: [] } }
-  } catch { return null }
-}
-
 // ── pricing helpers ───────────────────────────────────────────────────────────
 
 function pricing(form: FormState) {

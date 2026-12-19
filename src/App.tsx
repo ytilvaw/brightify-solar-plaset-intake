@@ -13,6 +13,14 @@ import RackingPage from './components/RackingPage'
 import DIYPage from './components/DIYPage'
 import OffGridPage from './components/OffGridPage'
 import SearchPage from './components/SearchPage'
+import ProductPage from './components/ProductPage'
+import ContactPage from './components/ContactPage'
+import AboutPage from './components/AboutPage'
+import TradePage from './components/TradePage'
+import InstallersPage from './components/InstallersPage'
+import NotFoundPage from './components/NotFoundPage'
+import SeoHead from './components/SeoHead'
+import { useAppLocation } from './lib/location'
 
 function BackHomeNav() {
   return (
@@ -26,7 +34,6 @@ function BackHomeNav() {
     </nav>
   )
 }
-
 
 function RoofPage() {
   return (
@@ -58,132 +65,41 @@ function RoofPage() {
   )
 }
 
-export default function App() {
-  if (window.location.pathname.startsWith('/search')) {
-    return (
-      <>
-        <SearchPage />
-        <Analytics />
-        <SpeedInsights />
-      </>
-    )
-  }
+function RouteView() {
+  const { pathname } = useAppLocation()
 
-  if (window.location.pathname.startsWith('/design')) {
-    return (
-      <>
-        <DesignLandingPage />
-        <Analytics />
-        <SpeedInsights />
-      </>
-    )
-  }
+  if (pathname.startsWith('/search')) return <SearchPage />
+  if (pathname.startsWith('/design')) return <DesignLandingPage />
+  if (pathname.startsWith('/admin')) return <AdminPage />
+  if (pathname.startsWith('/orders')) return <OrdersPage />
+  if (pathname.startsWith('/planset')) return <IntakeSinglePage />
+  if (pathname.startsWith('/roof')) return <RoofPage />
+  if (pathname.startsWith('/solar-panels')) return <SolarPanelsPage />
+  if (pathname.startsWith('/inverters')) return <InvertersPage />
+  if (pathname.startsWith('/batteries')) return <BatteriesPage />
+  if (pathname.startsWith('/diy-kits')) return <DIYPage />
+  if (pathname.startsWith('/offgrid')) return <OffGridPage />
+  if (pathname.startsWith('/racking')) return <RackingPage />
+  if (pathname.startsWith('/products/')) return <ProductPage />
+  if (pathname === '/contact') return <ContactPage />
+  if (pathname === '/about') return <AboutPage />
+  if (pathname === '/trade') return <TradePage />
+  if (pathname === '/installers') return <InstallersPage />
+  if (pathname === '/') return <StoreLandingPage />
+  return <NotFoundPage />
+}
 
-  if (window.location.pathname.startsWith('/admin')) {
-    return (
-      <>
-        <AdminPage />
-        <Analytics />
-        <SpeedInsights />
-      </>
-    )
-  }
-
-  if (window.location.pathname.startsWith('/orders')) {
-    return (
-      <>
-        <OrdersPage />
-        <Analytics />
-        <SpeedInsights />
-      </>
-    )
-  }
-
-  if (window.location.pathname.startsWith('/planset')) {
-    return (
-      <>
-        <IntakeSinglePage />
-        <Analytics />
-        <SpeedInsights />
-      </>
-    )
-  }
-
-  if (window.location.pathname.startsWith('/roof')) {
-    return (
-      <>
-        <RoofPage />
-        <Analytics />
-        <SpeedInsights />
-      </>
-    )
-  }
-
-  if (window.location.pathname.startsWith('/solar-panels')) {
-    return (
-      <>
-        <SolarPanelsPage />
-        <Analytics />
-        <SpeedInsights />
-      </>
-    )
-  }
-
-  if (window.location.pathname.startsWith('/inverters')) {
-    return (
-      <>
-        <InvertersPage />
-        <Analytics />
-        <SpeedInsights />
-      </>
-    )
-  }
-
-  if (window.location.pathname.startsWith('/batteries')) {
-    return (
-      <>
-        <BatteriesPage />
-        <Analytics />
-        <SpeedInsights />
-      </>
-    )
-  }
-
-  if (window.location.pathname.startsWith('/diy-kits')) {
-    return (
-      <>
-        <DIYPage />
-        <Analytics />
-        <SpeedInsights />
-      </>
-    )
-  }
-
-  if (window.location.pathname.startsWith('/offgrid')) {
-    return (
-      <>
-        <OffGridPage />
-        <Analytics />
-        <SpeedInsights />
-      </>
-    )
-  }
-
-  if (window.location.pathname.startsWith('/racking')) {
-    return (
-      <>
-        <RackingPage />
-        <Analytics />
-        <SpeedInsights />
-      </>
-    )
-  }
-
+export default function App({ enableAnalytics = true }: { enableAnalytics?: boolean }) {
   return (
     <>
-      <StoreLandingPage />
-      <Analytics />
-      <SpeedInsights />
+      <SeoHead />
+      <RouteView />
+      {enableAnalytics && (
+        <>
+          <Analytics />
+          <SpeedInsights />
+        </>
+      )}
     </>
   )
 }

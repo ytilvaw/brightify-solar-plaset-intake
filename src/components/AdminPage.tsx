@@ -175,7 +175,7 @@ function SubmissionCard(props: {
 }
 
 export default function AdminPage() {
-  const [adminKey, setAdminKey] = useState(() => localStorage.getItem('adminAccessKey') ?? '')
+  const [adminKey, setAdminKey] = useState(() => (typeof localStorage === 'undefined' ? '' : localStorage.getItem('adminAccessKey') ?? ''))
   const [submissions, setSubmissions] = useState<SubmissionRecord[]>([])
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)

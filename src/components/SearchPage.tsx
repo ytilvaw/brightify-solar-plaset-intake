@@ -1,7 +1,9 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import '../store.css';
 import SiteHeader from './SiteHeader';
 import { searchCatalog, CatalogItem } from '../lib/catalog';
+import SiteFooter from './SiteFooter';
+import { useAppLocation } from '../lib/location';
 
 const Arrow = ({ size = 14 }: { size?: number }) => (
   <svg className="arrow" width={size} height={size} viewBox="0 0 14 14" fill="none">
@@ -29,7 +31,7 @@ const CATEGORY_COLORS: Record<string, { bg: string; color: string }> = {
 function ResultCard({ item }: { item: CatalogItem }) {
   const cat = CATEGORY_COLORS[item.category] ?? { bg: 'rgba(0,0,0,0.06)', color: '#444' };
   return (
-    <a href={item.categoryUrl} className="search-card">
+    <a href={item.productUrl} className="search-card">
       <div className="sc-img">
         <img src={item.image} alt={item.name} loading="lazy" />
       </div>
@@ -38,7 +40,7 @@ function ResultCard({ item }: { item: CatalogItem }) {
         <div className="sc-brand">{item.brand}</div>
         <div className="sc-name">{item.name}</div>
         {item.price != null
-          ? <div className="sc-price">${item.price.toLocaleString()}</div>
+          ? <div className="sc-price">${item.price.toLocaleString(undefined, { minimumFractionDigits: Number.isInteger(item.price) ? 0 : 2, maximumFractionDigits: 2 })}</div>
           : <div className="sc-price sc-price--quote">Get a quote</div>}
       </div>
       <div className="sc-go"><Arrow /></div>
@@ -47,8 +49,13 @@ function ResultCard({ item }: { item: CatalogItem }) {
 }
 
 export default function SearchPage() {
-  const params = new URLSearchParams(window.location.search);
-  const query = params.get('q') ?? '';
+  const { search } = useAppLocation();
+  // Keep the first client render identical to the prerendered /search HTML.
+  const [query, setQuery] = useState('');
+
+  useEffect(() => {
+    setQuery(new URLSearchParams(search).get('q') ?? '');
+  }, [search]);
 
   const results = useMemo(() => searchCatalog(query), [query]);
 
@@ -77,6 +84,7 @@ export default function SearchPage() {
         onSearchChange={() => {}}
       />
       <main style={{ maxWidth: 1200, margin: '0 auto', padding: '40px 24px 80px' }}>
+        <h1 style={{ fontSize: 28, marginBottom: 18 }}>Search solar products</h1>
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -131,6 +139,7 @@ export default function SearchPage() {
           </>
         )}
       </main>
+      <SiteFooter />
       <WhatsAppFab />
     </div>
   );

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import '../store.css';
 import SiteHeader from './SiteHeader';
+import SiteFooter from './SiteFooter';
 
 // ------------------------------------------------------------------
 // Brightify — Store Homepage
@@ -84,7 +85,7 @@ const IconPlanset = () => (
 
 // ---- featured DIY kits ----
 
-interface FeaturedKit {
+export interface FeaturedKit {
   key: string;
   name: string;
   image: string;
@@ -93,7 +94,7 @@ interface FeaturedKit {
   flag?: string;
 }
 
-const FEATURED_KITS: FeaturedKit[] = [
+export const FEATURED_KITS: FeaturedKit[] = [
   {
     key: 'enphase-3-15kw',
     name: '3.15kW Enphase Solar DIY Kit',
@@ -128,7 +129,7 @@ const FEATURED_KITS: FeaturedKit[] = [
 
 function FeaturedKitCard({ k }: { k: FeaturedKit }) {
   return (
-    <a className="fk-card" href="/diy-kits">
+    <a className="fk-card" href={`/products/${k.key}`}>
       <div className="fk-media">
         <img src={k.image} alt={k.name} />
         {k.flag && <span className="fk-flag">{k.flag}</span>}
@@ -179,7 +180,7 @@ interface FeaturedPanel {
 
 const FEATURED_PANELS: FeaturedPanel[] = [
   {
-    key: 'trina-445',
+    key: 'trina-tsm-445neg9r',
     brand: 'Trina Solar',
     name: 'Vertex S+ 445W',
     image: '/panels/trina-tsm-445neg9r.jpg',
@@ -190,7 +191,7 @@ const FEATURED_PANELS: FeaturedPanel[] = [
     flag: 'Best seller',
   },
   {
-    key: 'trina-610',
+    key: 'trina-tsm-610neg19rc',
     brand: 'Trina Solar',
     name: 'Vertex 610W Bifacial',
     image: '/panels/trina-tsm-610neg19rc.jpg',
@@ -201,7 +202,7 @@ const FEATURED_PANELS: FeaturedPanel[] = [
     flag: 'Max power',
   },
   {
-    key: 'ja-455',
+    key: 'ja-jam54d40-455lb',
     brand: 'JA Solar',
     name: 'DeepBlue 4.0 455W',
     image: '/panels/ja-jam54d40-455lb.jpg',
@@ -212,7 +213,7 @@ const FEATURED_PANELS: FeaturedPanel[] = [
     flag: 'High efficiency',
   },
   {
-    key: 'qcells-410',
+    key: 'qcells-qpeak-duo-blk-ml-g10-410',
     brand: 'Qcells',
     name: 'Q.PEAK DUO BLK ML-G10+ 410W',
     image: '/panels/qcells-qpeak-duo-blk-410.jpg',
@@ -226,7 +227,7 @@ const FEATURED_PANELS: FeaturedPanel[] = [
 
 function FeaturedPanelCard({ p }: { p: FeaturedPanel }) {
   return (
-    <a className="fp-card" href="/solar-panels">
+    <a className="fp-card" href={`/products/${p.key}`}>
       <div className="fp-media">
         <img src={p.image} alt={`${p.brand} ${p.name}`} />
         <span className="fp-brand">{p.brand}</span>
@@ -374,60 +375,6 @@ function ShopHelp() {
   );
 }
 
-function Footer() {
-  return (
-    <footer>
-      <div className="wrap">
-        <div className="col">
-          <div className="brand-foot">
-            <img className="mark" src="/brightify-logo.png" alt="Brightify" />
-            <span className="wm">BRIGHTIFY</span>
-          </div>
-          <p className="foot-tag">
-            Solar gear and permit design for installers and DIY homeowners — from first panel
-            to final inspection.
-          </p>
-          <div className="foot-contact">
-            <div><a href="mailto:info@brightifysolar.com">info@brightifysolar.com</a></div>
-          </div>
-        </div>
-        <div className="col">
-          <h4>Shop</h4>
-          <ul>
-            <li><a href="/solar-panels">Solar Panels</a></li>
-            <li><a href="#explore">DIY Kits</a></li>
-            <li><a href="#explore">Batteries</a></li>
-            <li><a href="#explore">Inverters</a></li>
-            <li><a href="#explore">Racking &amp; Mounting</a></li>
-            <li><a href="#explore">Off-Grid</a></li>
-          </ul>
-        </div>
-        <div className="col">
-          <h4>Design</h4>
-          <ul>
-            <li><a href="/design">Permit plansets</a></li>
-            <li><a href="/design">Residential PV</a></li>
-            <li><a href="/design">PV + Battery</a></li>
-          </ul>
-        </div>
-        <div className="col">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="#quote">Get a quote</a></li>
-            <li><a href="#explore">Shop all</a></li>
-            <li><a href="https://wa.me/14084643739">WhatsApp us</a></li>
-            <li><a href="/design">Design service</a></li>
-          </ul>
-        </div>
-      </div>
-      <div className="wrap foot-bot">
-        <span>© 2026 Brightify Solar, LLC</span>
-        <span>Made in California — Solar from panel to permit</span>
-      </div>
-    </footer>
-  );
-}
-
 // ---- page ----
 
 export default function StoreLandingPage() {
@@ -441,11 +388,21 @@ export default function StoreLandingPage() {
         onSearchChange={setSearch}
         onSearchSubmit={() => { window.location.href = '/solar-panels'; }}
       />
+      <section className="home-hero">
+        <div className="wrap">
+          <p className="info-kicker">Milpitas, CA · Bay Area pickup</p>
+          <h1>Solar panels, inverters, batteries and DIY kits</h1>
+          <p>
+            Brightify Solar supplies equipment for installers and DIY homeowners, with local pickup
+            in Milpitas and Newark and nationwide pallet shipping. Permit plansets are available for all 50 states.
+          </p>
+        </div>
+      </section>
       <FeaturedKits />
       <FeaturedPanels />
       <Explore />
       <ShopHelp />
-      <Footer />
+      <SiteFooter />
       <WhatsAppFab />
     </div>
   );

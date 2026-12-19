@@ -3,5 +3,6 @@ Allow: /
 Disallow: /admin
 Disallow: /orders
 Disallow: /api/
+Disallow: /_spa.html
 
 Sitemap: https://brightifysolar.com/sitemap.xml

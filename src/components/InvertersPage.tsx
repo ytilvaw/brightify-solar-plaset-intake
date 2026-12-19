@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import '../store.css';
 import SiteHeader from './SiteHeader';
+import SiteFooter from './SiteFooter';
 
 // ------------------------------------------------------------------
 // Brightify — Inverters category page
@@ -37,7 +38,7 @@ const WhatsAppFab = () => (
 
 // ---- product data ----
 
-interface Inverter {
+export interface Inverter {
   id: string;
   brand: string;
   model: string;
@@ -62,7 +63,7 @@ interface Inverter {
   parallel?: string;
 }
 
-const INVERTERS: Inverter[] = [
+export const INVERTERS: Inverter[] = [
   {
     id: 'ruixu-sunon3-6',
     brand: 'RUiXU',
@@ -577,13 +578,15 @@ function InverterCard({ p, inQuote, onToggle }: { p: Inverter; inQuote: boolean;
   return (
     <article className="prod-card">
       <div style={{ position: 'relative' }}>
-        <div className="prod-media inv-media">
-          <img
-            src={p.image}
-            alt={`${p.brand} ${p.model}`}
-            style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '12px' }}
-          />
-        </div>
+        <a href={`/products/${p.id}`} aria-label={`${p.brand} ${p.name}`}>
+          <div className="prod-media inv-media">
+            <img
+              src={p.image}
+              alt={`${p.brand} ${p.model}`}
+              style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '12px' }}
+            />
+          </div>
+        </a>
         <span className="prod-brand">{p.brand}</span>
         {p.flag && <span className="prod-flag">{p.flag}</span>}
       </div>
@@ -591,7 +594,7 @@ function InverterCard({ p, inQuote, onToggle }: { p: Inverter; inQuote: boolean;
         <div style={{ fontFamily: 'var(--mono)', fontSize: '10px', letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--ink-3)', marginBottom: '-4px' }}>
           {p.model}
         </div>
-        <h3 className="prod-name">{p.brand.toUpperCase()} {p.name}</h3>
+        <h3 className="prod-name"><a href={`/products/${p.id}`}>{p.brand.toUpperCase()} {p.name}</a></h3>
         <div className="prod-specs">
           <span className="prod-spec">{p.kw} kW</span>
           <span className="prod-spec">{p.mpptChannels}-ch MPPT</span>
@@ -743,58 +746,6 @@ function Drawer({
   );
 }
 
-// ---- footer ----
-
-function Footer() {
-  return (
-    <footer>
-      <div className="wrap">
-        <div className="col">
-          <div className="brand-foot">
-            <img className="mark" src="/brightify-logo.png" alt="Brightify" />
-            <span className="wm">BRIGHTIFY</span>
-          </div>
-          <p className="foot-tag">Solar gear and permit design for installers and DIY homeowners — from first panel to final inspection.</p>
-          <div className="foot-contact">
-            <div><a href="mailto:info@brightifysolar.com">info@brightifysolar.com</a></div>
-          </div>
-        </div>
-        <div className="col">
-          <h4>Shop</h4>
-          <ul>
-            <li><a href="/solar-panels">Solar Panels</a></li>
-            <li><a href="/inverters">Inverters</a></li>
-            <li><a href="/#shop-diy">DIY Kits</a></li>
-            <li><a href="/#shop-battery">Batteries</a></li>
-            <li><a href="/#shop-racking">Racking &amp; Mounting</a></li>
-            <li><a href="/#shop-offgrid">Off-Grid</a></li>
-          </ul>
-        </div>
-        <div className="col">
-          <h4>Design</h4>
-          <ul>
-            <li><a href="/design">Permit plansets</a></li>
-            <li><a href="/design">Residential PV</a></li>
-            <li><a href="/design">PV + Battery</a></li>
-          </ul>
-        </div>
-        <div className="col">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="https://wa.me/14084643739">Get a quote</a></li>
-            <li><a href="/#explore">Shop all</a></li>
-            <li><a href="https://wa.me/14084643739">WhatsApp us</a></li>
-            <li><a href="/design">Design service</a></li>
-          </ul>
-        </div>
-      </div>
-      <div className="wrap foot-bot">
-        <span>© 2026 Brightify Solar, LLC</span>
-        <span>Made in California — Solar from panel to permit</span>
-      </div>
-    </footer>
-  );
-}
 
 const STORE_KEY = 'brightify_inv_quote_v1';
 
@@ -803,17 +754,22 @@ export default function InvertersPage() {
   const [brand, setBrand] = useState('all');
   const [sort, setSort] = useState('kw-asc');
   const [query, setQuery] = useState('');
-  const [quote, setQuote] = useState<string[]>(() => {
-    try {
-      const stored = localStorage.getItem(STORE_KEY);
-      return stored ? (JSON.parse(stored) as string[]) : [];
-    } catch { return []; }
-  });
+  const [quote, setQuote] = useState<string[]>([]);
+  const [quoteReady, setQuoteReady] = useState(false);
   const [drawer, setDrawer] = useState(false);
 
   useEffect(() => {
+    try {
+      const stored = localStorage.getItem(STORE_KEY);
+      if (stored) setQuote(JSON.parse(stored) as string[]);
+    } catch { /* noop */ }
+    setQuoteReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!quoteReady) return;
     try { localStorage.setItem(STORE_KEY, JSON.stringify(quote)); } catch { /* noop */ }
-  }, [quote]);
+  }, [quote, quoteReady]);
 
   const toggle = (id: string) => setQuote(q => q.includes(id) ? q.filter(x => x !== id) : [...q, id]);
   const remove = (id: string) => setQuote(q => q.filter(x => x !== id));
@@ -915,7 +871,7 @@ export default function InvertersPage() {
         </div>
       </section>
 
-      <Footer />
+      <SiteFooter />
       <WhatsAppFab />
 
       <div className={`quote-bar${quote.length ? ' show' : ''}`}>

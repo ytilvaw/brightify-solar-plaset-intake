@@ -114,7 +114,7 @@ function OrderCard(props: { order: OrderRecord }) {
 }
 
 export default function OrdersPage() {
-  const [adminKey, setAdminKey] = useState(() => localStorage.getItem('adminAccessKey') ?? '')
+  const [adminKey, setAdminKey] = useState(() => (typeof localStorage === 'undefined' ? '' : localStorage.getItem('adminAccessKey') ?? ''))
   const [orders, setOrders] = useState<OrderRecord[]>([])
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
