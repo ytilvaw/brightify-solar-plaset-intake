@@ -1,6 +1,8 @@
 import { renderToString } from 'react-dom/server'
 import App from './App'
 import { LocationProvider, normalizePathname } from './lib/location'
+import './styles.css'
+import './store.css'
 import {
   getPrerenderPaths,
   getSeoForPath,

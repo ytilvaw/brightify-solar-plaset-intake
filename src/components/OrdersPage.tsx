@@ -18,11 +18,11 @@ function AdminKeyForm(props: { onSubmit: (value: string) => void }) {
   const [value, setValue] = useState('')
 
   return (
-    <section className="mx-auto max-w-xl rounded-[36px] border border-[#ececf0] bg-white p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] md:p-8">
-      <h1 className="text-3xl font-semibold tracking-[-0.03em] text-[#18181b]">
+    <section className="mx-auto max-w-xl rounded-xl border border-[#e4e4e0] bg-white p-6 shadow-[0_1px_2px_rgba(18,18,18,0.04)] md:p-8">
+      <h1 className="text-3xl font-semibold tracking-[-0.03em] text-[#121212]">
         Order Review
       </h1>
-      <p className="mt-3 text-base leading-7 text-[#666674]">
+      <p className="mt-3 text-base leading-7 text-[#6b6b73]">
         Enter the admin access key to review purchases made on the design page.
       </p>
 
@@ -47,7 +47,7 @@ function AdminKeyForm(props: { onSubmit: (value: string) => void }) {
         </div>
 
         <button
-          className="inline-flex items-center justify-center rounded-full bg-[#f3a43a] px-6 py-3 text-sm font-semibold uppercase tracking-[0.22em] text-white shadow-[0_12px_30px_rgba(243,164,58,0.18)] transition hover:bg-[#e8982a]"
+          className="inline-flex items-center justify-center rounded-[10px] bg-[#121212] px-6 py-3 text-sm font-semibold tracking-[-0.01em] text-white  transition hover:bg-[#2a2a2a]"
           type="submit"
         >
           Open Review
@@ -61,19 +61,19 @@ function OrderCard(props: { order: OrderRecord }) {
   const { order } = props
 
   return (
-    <article className="rounded-[32px] border border-[#ececf0] bg-white p-6 shadow-[0_18px_50px_rgba(15,23,42,0.05)]">
-      <div className="flex flex-col gap-3 border-b border-[#ececf0] pb-5 md:flex-row md:items-start md:justify-between">
+    <article className="rounded-xl border border-[#e4e4e0] bg-white p-6 shadow-[0_1px_2px_rgba(18,18,18,0.04)]">
+      <div className="flex flex-col gap-3 border-b border-[#e4e4e0] pb-5 md:flex-row md:items-start md:justify-between">
         <div>
-          <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#18181b]">
+          <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#121212]">
             {order.customerName || order.customerEmail || 'Unnamed customer'}
           </h2>
-          <p className="mt-1 text-sm text-[#666674]">{order.customerEmail || '—'}</p>
+          <p className="mt-1 text-sm text-[#6b6b73]">{order.customerEmail || '—'}</p>
         </div>
-        <div className="text-sm text-[#666674] md:text-right">
+        <div className="text-sm text-[#6b6b73] md:text-right">
           <div>{formatDate(order.createdAt)}</div>
-          <div className="mt-1 font-mono text-xs text-[#8a8a98]">{order.orderId}</div>
+          <div className="mt-1 font-mono text-xs text-[#6b6b73]">{order.orderId}</div>
           <span
-            className={`mt-2 inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] ${
+            className={`mt-2 inline-flex items-center rounded-[10px] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] ${
               order.paymentStatus === 'paid'
                 ? 'bg-emerald-50 text-emerald-700'
                 : 'bg-amber-50 text-amber-700'
@@ -84,15 +84,15 @@ function OrderCard(props: { order: OrderRecord }) {
         </div>
       </div>
 
-      <div className="mt-5 rounded-[24px] bg-[#fafafa] p-4">
+      <div className="mt-5 rounded-xl bg-[#f6f6f4] p-4">
         <div className="flex items-center justify-between">
           <p className="field-label">Purchase breakdown</p>
-          <span className="text-sm text-[#666674]">
+          <span className="text-sm text-[#6b6b73]">
             {order.lineItems.length} item{order.lineItems.length === 1 ? '' : 's'}
           </span>
         </div>
 
-        <div className="mt-3 space-y-2 text-sm text-[#2d2d34]">
+        <div className="mt-3 space-y-2 text-sm text-[#3f3f46]">
           {order.lineItems.map((item) => (
             <div className="flex items-center justify-between" key={item.id}>
               <span>{item.label}</span>
@@ -100,11 +100,11 @@ function OrderCard(props: { order: OrderRecord }) {
             </div>
           ))}
           {!order.lineItems.length ? (
-            <p className="text-[#8a8a98]">No line item detail on this order.</p>
+            <p className="text-[#6b6b73]">No line item detail on this order.</p>
           ) : null}
         </div>
 
-        <div className="mt-4 flex items-center justify-between border-t border-[#ececf0] pt-3 text-base font-semibold text-[#18181b]">
+        <div className="mt-4 flex items-center justify-between border-t border-[#e4e4e0] pt-3 text-base font-semibold text-[#121212]">
           <span>Total</span>
           <span>{formatMoney(order.amountTotal, order.currency)}</span>
         </div>
@@ -182,18 +182,18 @@ export default function OrdersPage() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 pb-18 pt-6 sm:px-6 lg:px-8">
-      <section className="rounded-[36px] border border-[#ececf0] bg-white p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] md:p-8">
+      <section className="rounded-xl border border-[#e4e4e0] bg-white p-6 shadow-[0_1px_2px_rgba(18,18,18,0.04)] md:p-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <h1 className="text-4xl font-semibold tracking-[-0.04em] text-[#18181b]">
+            <h1 className="text-4xl font-semibold tracking-[-0.04em] text-[#121212]">
               Order Review
             </h1>
-            <p className="mt-3 max-w-2xl text-base leading-7 text-[#666674]">
+            <p className="mt-3 max-w-2xl text-base leading-7 text-[#6b6b73]">
               Every completed purchase from the design page, with a full breakdown of tier and
               add-ons bought.
             </p>
             {orders.length ? (
-              <p className="mt-2 text-sm font-semibold text-[#18181b]">
+              <p className="mt-2 text-sm font-semibold text-[#121212]">
                 {orders.length} order{orders.length === 1 ? '' : 's'} ·{' '}
                 {formatMoney(totalRevenue, orders[0]?.currency ?? 'usd')} total
               </p>
@@ -202,13 +202,13 @@ export default function OrdersPage() {
 
           <div className="flex gap-3">
             <a
-              className="rounded-full border border-[#ececf0] px-4 py-2 text-sm text-[#666674] transition hover:border-[#d7d7dd] hover:text-[#18181b]"
+              className="rounded-[10px] border border-[#e4e4e0] px-4 py-2 text-sm text-[#6b6b73] transition hover:border-[#d0d0ca] hover:text-[#121212]"
               href="/admin"
             >
               Submissions
             </a>
             <button
-              className="rounded-full border border-[#ececf0] px-4 py-2 text-sm text-[#666674] transition hover:border-[#d7d7dd] hover:text-[#18181b]"
+              className="rounded-[10px] border border-[#e4e4e0] px-4 py-2 text-sm text-[#6b6b73] transition hover:border-[#d0d0ca] hover:text-[#121212]"
               onClick={() => {
                 localStorage.removeItem('adminAccessKey')
                 setAdminKey('')
@@ -222,19 +222,19 @@ export default function OrdersPage() {
       </section>
 
       {error ? (
-        <div className="mt-6 rounded-[24px] border border-rose-200 bg-rose-50 px-5 py-4 text-sm leading-6 text-rose-700">
+        <div className="mt-6 rounded-xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm leading-6 text-rose-700">
           {error}
         </div>
       ) : null}
 
       {loading ? (
-        <div className="mt-6 rounded-[24px] border border-[#ececf0] bg-white px-5 py-8 text-sm text-[#666674] shadow-[0_16px_40px_rgba(15,23,42,0.04)]">
+        <div className="mt-6 rounded-xl border border-[#e4e4e0] bg-white px-5 py-8 text-sm text-[#6b6b73] shadow-[0_1px_2px_rgba(18,18,18,0.04)]">
           Loading orders...
         </div>
       ) : null}
 
       {!loading && !error && orders.length === 0 ? (
-        <div className="mt-6 rounded-[24px] border border-[#ececf0] bg-white px-5 py-8 text-sm text-[#666674] shadow-[0_16px_40px_rgba(15,23,42,0.04)]">
+        <div className="mt-6 rounded-xl border border-[#e4e4e0] bg-white px-5 py-8 text-sm text-[#6b6b73] shadow-[0_1px_2px_rgba(18,18,18,0.04)]">
           No orders found yet.
         </div>
       ) : null}

@@ -612,7 +612,7 @@ export default function IntakeForm() {
   const isWorking = status === 'uploading' || status === 'submitting'
 
   return (
-    <section className="rounded-[36px] border border-[#ececf0] bg-white p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] md:p-8">
+    <section className="rounded-xl border border-[#e4e4e0] bg-white p-6 shadow-[0_1px_2px_rgba(18,18,18,0.04)] md:p-8">
       <form className="space-y-10" onSubmit={handleSubmit}>
         <input autoComplete="off" className="hidden" name="website" tabIndex={-1} />
 
@@ -818,11 +818,11 @@ export default function IntakeForm() {
             </section>
           </div>
 
-          <div className="rounded-[32px] border border-[#ececf0] bg-[#fafafa] p-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#f3a43a]">
+          <div className="rounded-xl border border-[#e4e4e0] bg-[#f6f6f4] p-5">
+            <p className="text-sm font-semibold tracking-[0.08em] text-[#e06a2c]">
               Intake Notes
             </p>
-            <p className="mt-3 text-sm leading-6 text-[#666674]">
+            <p className="mt-3 text-sm leading-6 text-[#6b6b73]">
               Call out service upgrades, trenching, detached structures, HOA review, or anything that could change engineering assumptions.
             </p>
             <textarea
@@ -838,7 +838,7 @@ export default function IntakeForm() {
           <section key={section.name}>
             <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#f3a43a]">
+                <p className="text-sm font-semibold tracking-[0.08em] text-[#e06a2c]">
                   {section.title}
                 </p>
               </div>
@@ -859,30 +859,30 @@ export default function IntakeForm() {
         ))}
 
         {error ? (
-          <div className="rounded-[24px] border border-rose-200 bg-rose-50 px-5 py-4 text-sm leading-6 text-rose-700">
+          <div className="rounded-xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm leading-6 text-rose-700">
             {error}
           </div>
         ) : null}
 
         {status === 'success' ? (
-          <div className="rounded-[24px] border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm leading-6 text-emerald-700">
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm leading-6 text-emerald-700">
             Submission received{submissionId ? ` with ID ${submissionId}` : ''}. The intake packet and any uploaded files are ready for review.
           </div>
         ) : null}
 
         {status === 'success' && uploadWarning ? (
-          <div className="rounded-[24px] border border-amber-200 bg-amber-50 px-5 py-4 text-sm leading-6 text-amber-800">
+          <div className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm leading-6 text-amber-800">
             {uploadWarning}
           </div>
         ) : null}
 
-        <div className="flex flex-col gap-4 border-t border-[#ececf0] pt-6 md:flex-row md:items-center md:justify-between">
-          <div className="rounded-full border border-[#ececf0] bg-[#fafafa] px-4 py-2 text-sm text-[#666674]">
+        <div className="flex flex-col gap-4 border-t border-[#e4e4e0] pt-6 md:flex-row md:items-center md:justify-between">
+          <div className="rounded-[10px] border border-[#e4e4e0] bg-[#f6f6f4] px-4 py-2 text-sm text-[#6b6b73]">
             {progressLabel}
           </div>
 
           <button
-            className="inline-flex items-center justify-center rounded-full bg-[#f3a43a] px-6 py-3 text-sm font-semibold uppercase tracking-[0.22em] text-white shadow-[0_12px_30px_rgba(243,164,58,0.18)] transition hover:bg-[#e8982a] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center rounded-[10px] bg-[#121212] px-6 py-3 text-sm font-semibold tracking-[-0.01em] text-white  transition hover:bg-[#2a2a2a] disabled:cursor-not-allowed disabled:opacity-60"
             disabled={isWorking}
             type="submit"
           >

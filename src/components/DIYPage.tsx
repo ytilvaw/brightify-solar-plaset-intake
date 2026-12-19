@@ -272,7 +272,7 @@ function KitCard({ k, inQuote, onToggle }: { k: Kit; inQuote: boolean; onToggle:
   };
   const typeStyle: Record<Kit['type'], React.CSSProperties> = {
     hybrid: { background: 'rgba(30,100,220,0.07)', color: '#1a4fb5', borderColor: 'rgba(30,100,220,0.2)' },
-    offgrid: { background: 'rgba(255,201,60,0.12)', color: '#a06000', borderColor: 'rgba(255,201,60,0.3)' },
+    offgrid: { background: 'rgba(224,106,44,0.10)', color: '#c85a20', borderColor: 'rgba(224,106,44,0.22)' },
     'battery-backup': { background: 'rgba(60,180,80,0.08)', color: '#1a6b2a', borderColor: 'rgba(60,180,80,0.2)' },
   };
 
@@ -280,7 +280,7 @@ function KitCard({ k, inQuote, onToggle }: { k: Kit; inQuote: boolean; onToggle:
     <article className="prod-card">
       <div style={{ position: 'relative' }}>
         <a href={`/products/${k.id}`} aria-label={k.name}>
-          <div style={{ height: '420px', background: '#f5f6f8', borderRadius: '12px 12px 0 0', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+          <div style={{ height: '420px', background: '#f0f0ec', borderRadius: '12px 12px 0 0', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
             <img
               src={k.image}
               alt={k.name}
@@ -296,7 +296,7 @@ function KitCard({ k, inQuote, onToggle }: { k: Kit; inQuote: boolean; onToggle:
           <span className="prod-spec">{k.solarKw} kW Solar</span>
           <span className="prod-spec">{k.batteryKwh} kWh Battery</span>
           {k.includesInstallation && (
-            <span className="prod-spec" style={{ background: 'rgba(255,130,0,0.08)', color: '#b34a00', borderColor: 'rgba(255,130,0,0.25)' }}>
+            <span className="prod-spec" style={{ background: 'rgba(224,106,44,0.10)', color: '#c85a20', borderColor: 'rgba(224,106,44,0.22)' }}>
               Incl. Installation
             </span>
           )}
@@ -463,7 +463,7 @@ export default function DIYPage() {
             <a href="/#explore">Shop</a><span className="sep">/</span>
             <span className="here">DIY Kits</span>
           </div>
-          <h1 className="cat-title" style={{ fontFamily: 'var(--hdisplay)' }}>DIY Solar Kits</h1>
+          <h1 className="cat-title">DIY Solar Kits</h1>
         </div>
       </section>
 

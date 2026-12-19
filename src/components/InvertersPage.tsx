@@ -561,7 +561,7 @@ const SORTS: [string, string][] = [
 function TagPill({ tag }: { tag: string }) {
   const map: Record<string, [string, React.CSSProperties]> = {
     hybrid:        ['Hybrid',       { background: 'rgba(30,100,220,0.07)', color: '#1a4fb5', borderColor: 'rgba(30,100,220,0.2)' }],
-    offgrid:       ['Off-Grid',     { background: 'rgba(255,201,60,0.12)', color: '#a06000', borderColor: 'rgba(255,201,60,0.3)' }],
+    offgrid:       ['Off-Grid',     { background: 'rgba(224,106,44,0.10)', color: '#c85a20', borderColor: 'rgba(224,106,44,0.22)' }],
     microinverter: ['Micro',        { background: 'rgba(120,60,220,0.07)', color: '#5a1fb5', borderColor: 'rgba(120,60,220,0.2)' }],
     commercial:    ['Commercial',   { background: 'rgba(60,180,80,0.08)', color: '#1a6b2a', borderColor: 'rgba(60,180,80,0.2)' }],
     'split-phase': ['Split-Phase',  { background: '#f0f0f2', color: '#333', borderColor: '#ddd' }],
@@ -809,7 +809,7 @@ export default function InvertersPage() {
             <a href="/#explore">Shop</a><span className="sep">/</span>
             <span className="here">Inverters</span>
           </div>
-          <h1 className="cat-title" style={{ fontFamily: 'var(--hdisplay)' }}>Inverters</h1>
+          <h1 className="cat-title">Inverters</h1>
         </div>
       </section>
 

@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import '../intake-single-page.css'
+import SiteHeader from './SiteHeader'
+import SiteFooter from './SiteFooter'
+import WhatsAppFab from './WhatsAppFab'
 import type { IntakePayload, UploadedAsset } from '../lib/intake'
 
 // ── Google Maps ───────────────────────────────────────────────────────────────
@@ -427,25 +430,25 @@ export default function IntakeSinglePage() {
 
   if (done) {
     return (
-      <main className="intake-page">
-        <div className="intake-card">
-          <Confirmation
-            form={form}
-            onReset={reset}
-          />
-        </div>
-        <footer className="intake-foot">
-          <span>Brightify · Solar plansets that pass</span>
-          <span className="sep">·</span>
-          <a href="https://wa.me/14084643739" target="_blank" rel="noopener noreferrer">
-            Talk to a designer
-          </a>
-        </footer>
-      </main>
+      <div>
+        <SiteHeader />
+        <main className="intake-page">
+          <div className="intake-card">
+            <Confirmation
+              form={form}
+              onReset={reset}
+            />
+          </div>
+        </main>
+        <SiteFooter />
+        <WhatsAppFab />
+      </div>
     )
   }
 
   return (
+    <div>
+      <SiteHeader />
     <main className="intake-page">
       {/* ── payment confirmation banner ── */}
       {stripeSessionId && payment?.paid && (
@@ -475,8 +478,8 @@ export default function IntakeSinglePage() {
 
       {/* ── hero ── */}
       <header className="intake-hero">
-        <img className="intake-logo" src="/brightify-logo.png" alt="Brightify" />
-        <h1>Solar planset <em>intake</em>.</h1>
+        <p className="info-kicker">Planset intake</p>
+        <h1>Solar planset <em>intake</em></h1>
         <p className="sub">
           Submit the project details, and equipment assumptions needed to start planset design.
         </p>
@@ -680,15 +683,9 @@ export default function IntakeSinglePage() {
         </div>
       </section>
 
-      <footer className="intake-foot">
-        <span>Brightify · Solar plansets that pass</span>
-        <span className="sep">·</span>
-        <a href="/">Back to site</a>
-        <span className="sep">·</span>
-        <a href="https://wa.me/14084643739" target="_blank" rel="noopener noreferrer">
-          Talk to a designer
-        </a>
-      </footer>
     </main>
+      <SiteFooter />
+      <WhatsAppFab />
+    </div>
   )
 }

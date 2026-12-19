@@ -544,9 +544,9 @@ function TagPill({ tag }: { tag: string }) {
   };
   if (!labels[tag]) return null;
   const colors: Record<string, React.CSSProperties> = {
-    bifacial: { background: 'rgba(255,201,60,0.12)', color: '#a06000', borderColor: 'rgba(255,201,60,0.3)' },
+    bifacial: { background: 'rgba(224,106,44,0.10)', color: '#c85a20', borderColor: 'rgba(224,106,44,0.22)' },
     allblack: { background: '#f0f0f2', color: '#333', borderColor: '#ddd' },
-    hjt: { background: 'rgba(255,85,119,0.08)', color: '#b0003a', borderColor: 'rgba(255,85,119,0.2)' },
+    hjt: { background: 'rgba(18,18,18,0.06)', color: '#3f3f46', borderColor: 'rgba(18,18,18,0.12)' },
     topcon: { background: 'rgba(30,100,220,0.07)', color: '#1a4fb5', borderColor: 'rgba(30,100,220,0.2)' },
     commercial: { background: 'rgba(60,180,80,0.08)', color: '#1a6b2a', borderColor: 'rgba(60,180,80,0.2)' },
   };
@@ -777,7 +777,7 @@ export default function SolarPanelsPage() {
             <a href="/#explore">Shop</a><span className="sep">/</span>
             <span className="here">Solar Panels</span>
           </div>
-          <h1 className="cat-title" style={{ fontFamily: 'var(--hdisplay)' }}>Solar Panels</h1>
+          <h1 className="cat-title">Solar Panels</h1>
         </div>
       </section>
 
@@ -807,8 +807,8 @@ export default function SolarPanelsPage() {
       <div className="wrap" style={{ paddingTop: '14px', paddingBottom: '2px' }}>
         <p style={{
           fontFamily: 'var(--mono)', fontSize: '11px', letterSpacing: '0.05em',
-          color: 'var(--ink-3)', background: 'rgba(255,201,60,0.1)',
-          border: '1px solid rgba(255,201,60,0.35)', borderRadius: '8px',
+          color: 'var(--ink-3)', background: 'rgba(224,106,44,0.10)',
+          border: '1px solid rgba(224,106,44,0.22)', borderRadius: '8px',
           padding: '8px 14px', margin: 0,
         }}>
           ⓘ Prices shown are for <strong>pallet quantity</strong>. Orders below pallet quantity will be priced slightly higher — <a href="https://wa.me/14084643739" style={{ color: 'var(--ink-2)', textDecoration: 'underline' }}>contact us</a> for a quote.

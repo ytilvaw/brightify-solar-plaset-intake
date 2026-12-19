@@ -153,7 +153,7 @@ function FeaturedKits() {
     <section className="featured-kits" id="featured-kits">
       <div className="wrap">
         <div className="explore-head">
-          <h2 style={{ fontFamily: 'var(--hdisplay)' }}>Featured <em className="hgrad-text">DIY kits</em></h2>
+          <h2>Featured <em className="hgrad-text">DIY kits</em></h2>
           <a className="explore-all" href="/diy-kits">Browse all DIY kits <Arrow /></a>
         </div>
         <div className="featured-grid">
@@ -254,7 +254,7 @@ function FeaturedPanels() {
     <section className="featured-panels" id="featured-panels">
       <div className="wrap">
         <div className="explore-head">
-          <h2 style={{ fontFamily: 'var(--hdisplay)' }}>Featured <em className="hgrad-text">solar panels</em></h2>
+          <h2>Featured <em className="hgrad-text">solar panels</em></h2>
           <a className="explore-all" href="/solar-panels">Browse all solar panels <Arrow /></a>
         </div>
         <div className="featured-grid">
@@ -345,7 +345,7 @@ function Explore() {
     <section className="explore" id="explore">
       <div className="wrap">
         <div className="explore-head">
-          <h2 style={{ fontFamily: 'var(--hdisplay)' }}>Shop by <em className="hgrad-text">category</em></h2>
+          <h2>Shop by <em className="hgrad-text">category</em></h2>
           <a className="explore-all" href="/solar-panels">Browse all products <Arrow /></a>
         </div>
         <div className="explore-grid">
@@ -362,7 +362,7 @@ function ShopHelp() {
       <div className="wrap">
         <div className="sh-inner">
           <div className="sh-copy">
-            <h2 style={{ fontFamily: 'var(--hdisplay)' }}>Not sure what you need?</h2>
+            <h2>Not sure what you need?</h2>
             <p>Tell us about your project and a Brightify advisor will size the right system for your roof and budget — free, no obligation.</p>
           </div>
           <div className="sh-actions">
