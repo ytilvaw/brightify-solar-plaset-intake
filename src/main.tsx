@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client'
 
 import App from './App'
 import { LocationProvider } from './lib/location'
+import { CartProvider } from './lib/cartContext'
 import './styles.css'
 import './store.css'
 
@@ -11,7 +12,9 @@ const rootEl = document.getElementById('root')!
 const tree = (
   <React.StrictMode>
     <LocationProvider>
-      <App />
+      <CartProvider>
+        <App />
+      </CartProvider>
     </LocationProvider>
   </React.StrictMode>
 )

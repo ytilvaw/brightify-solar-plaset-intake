@@ -1,7 +1,8 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import '../store.css';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
+import AddToCartButton from './AddToCartButton';
 
 // ------------------------------------------------------------------
 // Brightify — DIY Kits category page
@@ -10,21 +11,6 @@ import SiteFooter from './SiteFooter';
 const Arrow = ({ size = 14 }: { size?: number }) => (
   <svg className="arrow" width={size} height={size} viewBox="0 0 14 14" fill="none">
     <path d="M2 7h10m0 0L8 3m4 4L8 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const Plus = () => (
-  <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-    <path d="M6.5 1.5v10M1.5 6.5h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-  </svg>
-);
-const Check = () => (
-  <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
-    <path d="M2.5 7.5l3 3 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const Close = () => (
-  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-    <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
   </svg>
 );
 
@@ -264,7 +250,7 @@ const SORTS: [string, string][] = [
 
 // ---- kit card ----
 
-function KitCard({ k, inQuote, onToggle }: { k: Kit; inQuote: boolean; onToggle: (id: string) => void }) {
+function KitCard({ k }: { k: Kit }) {
   const typeLabel: Record<Kit['type'], string> = {
     hybrid: 'Hybrid',
     offgrid: 'Off-Grid',
@@ -313,119 +299,23 @@ function KitCard({ k, inQuote, onToggle }: { k: Kit; inQuote: boolean; onToggle:
             <span className="from">Complete kit</span>
             <span className="amt"><sup>$</sup>{k.price.toLocaleString()}</span>
           </div>
-          <button className={`btn-add${inQuote ? ' added' : ''}`} onClick={() => onToggle(k.id)}>
-            <span className="ic">{inQuote ? <Check /> : <Plus />}</span>
-            {inQuote ? 'Added' : 'Add to quote'}
-          </button>
+          <AddToCartButton productId={k.id} />
         </div>
       </div>
     </article>
   );
 }
 
-// ---- quote drawer ----
-
-function Drawer({
-  open, onClose, items, onRemove, onClear,
-}: {
-  open: boolean; onClose: () => void; items: Kit[]; onRemove: (id: string) => void; onClear: () => void;
-}) {
-  const waMsg = useMemo(() => {
-    if (!items.length) return '';
-    const lines = items.map(k => `• ${k.name} — $${k.price.toLocaleString()}`);
-    return encodeURIComponent(`Hi Brightify, I'd like a quote on these DIY kits:\n${lines.join('\n')}`);
-  }, [items]);
-
-  const emailMsg = useMemo(() => {
-    if (!items.length) return '';
-    const lines = items.map(k => `• ${k.name} — $${k.price.toLocaleString()}`);
-    const body = encodeURIComponent(`Hi Brightify,\n\nI'd like a quote on these DIY kits:\n\n${lines.join('\n')}\n\nThank you.`);
-    const subject = encodeURIComponent('Quote request — DIY Kits');
-    return `mailto:info@brightifysolar.com?subject=${subject}&body=${body}`;
-  }, [items]);
-
-  return (
-    <>
-      <div className={`drawer-scrim${open ? ' show' : ''}`} onClick={onClose}></div>
-      <aside className={`drawer${open ? ' show' : ''}`} aria-hidden={!open}>
-        <div className="drawer-hd">
-          <h3>Your quote{items.length ? ` · ${items.length}` : ''}</h3>
-          <button className="drawer-close" onClick={onClose} aria-label="Close"><Close /></button>
-        </div>
-        <div className="drawer-body">
-          {items.length === 0 ? (
-            <div className="drawer-empty">No kits added yet.<br />Tap "Add to quote" on any kit to start.</div>
-          ) : (
-            items.map((k) => (
-              <div className="q-item" key={k.id}>
-                <div style={{ width: 44, height: 44, borderRadius: 8, background: 'var(--paper-2)', border: '1px solid var(--rule)', overflow: 'hidden', flexShrink: 0 }}>
-                  <img src={k.image} alt={k.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                </div>
-                <div className="q-meta">
-                  <div className="nm">{k.name}</div>
-                  <div className="sp">{k.solarKw} kW · {k.batteryKwh} kWh</div>
-                  <span className="q-remove" onClick={() => onRemove(k.id)}>Remove</span>
-                </div>
-                <div className="q-price">${k.price.toLocaleString()}</div>
-              </div>
-            ))
-          )}
-        </div>
-        <div className="drawer-ft">
-          <p className="drawer-note">
-            We'll confirm availability, review your site specs, and include any shipping costs before finalising.
-          </p>
-          <div style={{ display: 'flex', gap: 8, width: '100%' }}>
-            <a
-              className="btn btn-grad btn-lg"
-              style={{ flex: 1, justifyContent: 'center', pointerEvents: items.length ? 'auto' : 'none', opacity: items.length ? 1 : 0.5 }}
-              href={items.length ? `https://wa.me/14084643739?text=${waMsg}` : undefined}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              WhatsApp <Arrow />
-            </a>
-            <a
-              className="btn btn-grad btn-lg"
-              style={{ flex: 1, justifyContent: 'center', pointerEvents: items.length ? 'auto' : 'none', opacity: items.length ? 1 : 0.5 }}
-              href={items.length ? emailMsg : undefined}
-            >
-              Email <Arrow />
-            </a>
-          </div>
-          {items.length > 0 && (
-            <button className="btn btn-ghost" style={{ width: '100%', justifyContent: 'center' }} onClick={onClear}>
-              Clear quote
-            </button>
-          )}
-        </div>
-      </aside>
-    </>
-  );
-}
-
 
 // ---- page ----
 
-const STORAGE_KEY = 'brightify_diy_quote_v1';
 
 export default function DIYPage() {
   const [search, setSearch] = useState('');
   const [brand, setBrand] = useState('all');
   const [sort, setSort] = useState('price-asc');
-  const [quote, setQuote] = useState<string[]>([]);
-  const [drawerOpen, setDrawerOpen] = useState(false);
 
-  useEffect(() => {
-    try { setQuote(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')); } catch { /* empty */ }
-  }, []);
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(quote));
-  }, [quote]);
 
-  const toggle = (id: string) => {
-    setQuote(q => q.includes(id) ? q.filter(x => x !== id) : [...q, id]);
-  };
 
   const filtered = useMemo(() => {
     let list = KITS.filter(k => {
@@ -444,7 +334,6 @@ export default function DIYPage() {
     return list;
   }, [brand, sort, search]);
 
-  const quoteItems = KITS.filter(k => quote.includes(k.id));
 
   return (
     <div>
@@ -452,8 +341,6 @@ export default function DIYPage() {
         active="diy"
         search={search}
         onSearchChange={setSearch}
-        quoteCount={quote.length}
-        onQuote={() => setDrawerOpen(true)}
       />
 
       <section className="cat-head">
@@ -494,7 +381,7 @@ export default function DIYPage() {
               </div>
             ) : (
               filtered.map(k => (
-                <KitCard key={k.id} k={k} inQuote={quote.includes(k.id)} onToggle={toggle} />
+                <KitCard key={k.id} k={k} />
               ))
             )}
           </div>
@@ -521,20 +408,6 @@ export default function DIYPage() {
       <SiteFooter />
       <WhatsAppFab />
 
-      {quote.length > 0 && (
-        <div className="quote-bar" onClick={() => setDrawerOpen(true)}>
-          <span>{quote.length} kit{quote.length === 1 ? '' : 's'} in quote</span>
-          <span className="quote-bar-cta">View quote <Arrow /></span>
-        </div>
-      )}
-
-      <Drawer
-        open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
-        items={quoteItems}
-        onRemove={id => setQuote(q => q.filter(x => x !== id))}
-        onClear={() => { setQuote([]); setDrawerOpen(false); }}
-      />
     </div>
   );
 }

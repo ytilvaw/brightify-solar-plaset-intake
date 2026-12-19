@@ -116,6 +116,12 @@ export const STATIC_SEO: Record<string, PageSeo> = {
     'Installer Pricing & Pallet Supply | Brightify Solar',
     'Installer pricing, pallet quantities and permit plansets for solar contractors. Brightify Solar supplies equipment from Milpitas with Bay Area pickup.',
   ),
+  '/cart': page(
+    '/cart',
+    'Quote Cart | Brightify Solar',
+    'Review solar products in your Brightify Solar cart and request a quote for the full list, including quantities, pickup in Milpitas, and pallet shipping.',
+    { robots: 'noindex, follow' },
+  ),
 }
 
 export function productSeo(product: CatalogProduct): PageSeo {
@@ -171,12 +177,13 @@ export function getPrerenderPaths(): string[] {
     '/about',
     '/trade',
     '/installers',
+    '/cart',
     ...ALL_PRODUCTS.map((p) => `/products/${p.slug}`),
   ]
 }
 
 export function getSitemapPaths(): string[] {
-  return getPrerenderPaths().filter((path) => path !== '/search')
+  return getPrerenderPaths().filter((path) => path !== '/search' && path !== '/cart')
 }
 
 export function escapeHtml(value: string): string {

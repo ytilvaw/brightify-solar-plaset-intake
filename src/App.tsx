@@ -14,6 +14,8 @@ import DIYPage from './components/DIYPage'
 import OffGridPage from './components/OffGridPage'
 import SearchPage from './components/SearchPage'
 import ProductPage from './components/ProductPage'
+import CartPage from './components/CartPage'
+import CartChrome from './components/CartChrome'
 import ContactPage from './components/ContactPage'
 import AboutPage from './components/AboutPage'
 import TradePage from './components/TradePage'
@@ -63,6 +65,7 @@ function RouteView() {
   if (pathname.startsWith('/offgrid')) return <OffGridPage />
   if (pathname.startsWith('/racking')) return <RackingPage />
   if (pathname.startsWith('/products/')) return <ProductPage />
+  if (pathname === '/cart') return <CartPage />
   if (pathname === '/contact') return <ContactPage />
   if (pathname === '/about') return <AboutPage />
   if (pathname === '/trade') return <TradePage />
@@ -76,6 +79,7 @@ export default function App({ enableAnalytics = true }: { enableAnalytics?: bool
     <>
       <SeoHead />
       <RouteView />
+      <CartChrome />
       {enableAnalytics && (
         <>
           <Analytics />

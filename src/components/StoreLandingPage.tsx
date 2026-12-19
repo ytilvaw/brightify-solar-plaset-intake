@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import '../store.css';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
+import AddToCartButton from './AddToCartButton';
 
 // ------------------------------------------------------------------
 // Brightify — Store Homepage
@@ -129,22 +130,27 @@ export const FEATURED_KITS: FeaturedKit[] = [
 
 function FeaturedKitCard({ k }: { k: FeaturedKit }) {
   return (
-    <a className="fk-card" href={`/products/${k.key}`}>
-      <div className="fk-media">
-        <img src={k.image} alt={k.name} />
-        {k.flag && <span className="fk-flag">{k.flag}</span>}
-      </div>
-      <div className="fk-body">
-        <div className="fk-specs">
-          {k.specs.map((s) => <span className="fk-spec" key={s}>{s}</span>)}
+    <article className="fk-card">
+      <a className="fk-card-link" href={`/products/${k.key}`}>
+        <div className="fk-media">
+          <img src={k.image} alt={k.name} />
+          {k.flag && <span className="fk-flag">{k.flag}</span>}
         </div>
-        <h3 className="fk-name">{k.name}</h3>
-        <div className="fk-foot">
-          <span className="fk-price"><sup>$</sup>{k.price.toLocaleString()}</span>
-          <span className="fk-go">View kit <Arrow /></span>
+        <div className="fk-body">
+          <div className="fk-specs">
+            {k.specs.map((s) => <span className="fk-spec" key={s}>{s}</span>)}
+          </div>
+          <h3 className="fk-name">{k.name}</h3>
+          <div className="fk-foot">
+            <span className="fk-price"><sup>$</sup>{k.price.toLocaleString()}</span>
+            <span className="fk-go">View kit <Arrow /></span>
+          </div>
         </div>
+      </a>
+      <div className="fk-cart">
+        <AddToCartButton productId={k.key} />
       </div>
-    </a>
+    </article>
   );
 }
 
@@ -227,25 +233,30 @@ const FEATURED_PANELS: FeaturedPanel[] = [
 
 function FeaturedPanelCard({ p }: { p: FeaturedPanel }) {
   return (
-    <a className="fp-card" href={`/products/${p.key}`}>
-      <div className="fp-media">
-        <img src={p.image} alt={`${p.brand} ${p.name}`} />
-        <span className="fp-brand">{p.brand}</span>
-        {p.flag && <span className="fk-flag">{p.flag}</span>}
-      </div>
-      <div className="fk-body">
-        <div className="fk-specs">
-          <span className="fk-spec">{p.watt} W</span>
-          <span className="fk-spec">{p.eff}</span>
-          <span className="fk-spec">{p.tech}</span>
+    <article className="fp-card">
+      <a className="fk-card-link" href={`/products/${p.key}`}>
+        <div className="fp-media">
+          <img src={p.image} alt={`${p.brand} ${p.name}`} />
+          <span className="fp-brand">{p.brand}</span>
+          {p.flag && <span className="fk-flag">{p.flag}</span>}
         </div>
-        <h3 className="fk-name">{p.name}</h3>
-        <div className="fk-foot">
-          <span className="fk-price"><sup>$</sup>{p.price.toFixed(2)}</span>
-          <span className="fk-go">View panel <Arrow /></span>
+        <div className="fk-body">
+          <div className="fk-specs">
+            <span className="fk-spec">{p.watt} W</span>
+            <span className="fk-spec">{p.eff}</span>
+            <span className="fk-spec">{p.tech}</span>
+          </div>
+          <h3 className="fk-name">{p.name}</h3>
+          <div className="fk-foot">
+            <span className="fk-price"><sup>$</sup>{p.price.toFixed(2)}</span>
+            <span className="fk-go">View panel <Arrow /></span>
+          </div>
         </div>
+      </a>
+      <div className="fk-cart">
+        <AddToCartButton productId={p.key} />
       </div>
-    </a>
+    </article>
   );
 }
 

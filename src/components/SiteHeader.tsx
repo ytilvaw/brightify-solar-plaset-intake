@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useCart } from '../lib/cartContext';
 
 // ------------------------------------------------------------------
 // Shared SITE HEADER — two rows + always-visible category bar.
@@ -82,6 +83,13 @@ const SHSearchIco = () => (
     <path d="m14 14 3.5 3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
   </svg>
 );
+const SHCartIco = () => (
+  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+    <path d="M3 4h1.6l1.3 8.2a1.5 1.5 0 0 0 1.5 1.3h7.3a1.5 1.5 0 0 0 1.5-1.2L18 7H6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    <circle cx="8.2" cy="16.2" r="1.1" fill="currentColor" />
+    <circle cx="14.6" cy="16.2" r="1.1" fill="currentColor" />
+  </svg>
+);
 
 interface Cat {
   key: string;
@@ -162,6 +170,8 @@ export default function SiteHeader({
   quoteCount,
   onQuote,
 }: SiteHeaderProps) {
+  const cart = useCart();
+  const count = quoteCount ?? cart.count;
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const input = (e.currentTarget as HTMLFormElement).querySelector('input[type="text"]') as HTMLInputElement;
@@ -199,10 +209,16 @@ export default function SiteHeader({
               <a className="ulink" href="/contact">Contact</a>
               <a className="ulink" href="mailto:info@brightifysolar.com">Email</a>
               <a className="ulink" href="https://wa.me/14084643739">WhatsApp</a>
-              {quoteCount != null && (
-                <button className="site-quote" onClick={onQuote}>
-                  Quote {quoteCount > 0 && <span className="qn">{quoteCount}</span>}
+              {onQuote ? (
+                <button className="site-quote" onClick={onQuote} aria-label={`Cart, ${count} items`}>
+                  <SHCartIco />
+                  Cart {count > 0 && <span className="qn">{count}</span>}
                 </button>
+              ) : (
+                <a className="site-quote" href="/cart" aria-label={`Cart, ${count} items`}>
+                  <SHCartIco />
+                  Cart {count > 0 && <span className="qn">{count}</span>}
+                </a>
               )}
               <a className="btn btn-grad btn-sm" href="https://wa.me/14084643739">Get a quote <SHArrow /></a>
             </div>

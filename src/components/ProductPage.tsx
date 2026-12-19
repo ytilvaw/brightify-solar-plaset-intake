@@ -1,8 +1,11 @@
+import { useState } from 'react'
 import '../store.css'
 import SiteHeader from './SiteHeader'
 import SiteFooter from './SiteFooter'
 import WhatsAppFab from './WhatsAppFab'
+import AddToCartButton from './AddToCartButton'
 import { BUSINESS } from '../lib/business'
+import { useCart } from '../lib/cartContext'
 import {
   getProductBySlug,
   getRelatedProducts,
@@ -18,6 +21,49 @@ function formatPrice(product: CatalogProduct): string {
   return `$${product.price.toLocaleString()}`
 }
 
+function ProductCartActions({ productId }: { productId: string }) {
+  const { qtyOf, add } = useCart()
+  const qty = qtyOf(productId)
+  const [pendingQty, setPendingQty] = useState(1)
+
+  if (qty > 0) {
+    return (
+      <div className="product-cart-actions">
+        <AddToCartButton productId={productId} size="lg" />
+        <span className="product-cart-feedback">Added to Cart</span>
+        <a className="btn btn-ghost btn-lg" href="/cart">View cart</a>
+      </div>
+    )
+  }
+
+  return (
+    <div className="product-cart-actions">
+      <div className="cart-stepper cart-stepper-lg" aria-label="Quantity">
+        <button
+          type="button"
+          className="cart-stepper-btn"
+          aria-label="Decrease quantity"
+          onClick={() => setPendingQty((value) => Math.max(1, value - 1))}
+        >
+          −
+        </button>
+        <span className="cart-stepper-qty">{pendingQty}</span>
+        <button
+          type="button"
+          className="cart-stepper-btn"
+          aria-label="Increase quantity"
+          onClick={() => setPendingQty((value) => value + 1)}
+        >
+          +
+        </button>
+      </div>
+      <button type="button" className="btn btn-grad btn-lg" onClick={() => add(productId, pendingQty)}>
+        Add to Cart
+      </button>
+    </div>
+  )
+}
+
 export default function ProductPage() {
   const { pathname } = useAppLocation()
   const slug = pathname.startsWith('/products/') ? pathname.slice('/products/'.length) : ''
@@ -26,9 +72,6 @@ export default function ProductPage() {
   if (!product) return <NotFoundPage />
 
   const related = getRelatedProducts(product)
-  const quoteHref = `https://wa.me/14084643739?text=${encodeURIComponent(
-    `Hi Brightify, I'd like a quote on ${product.brand} ${product.name}${product.model ? ` (${product.model})` : ''}.`,
-  )}`
 
   return (
     <div>
@@ -58,7 +101,7 @@ export default function ProductPage() {
                 Pickup at {BUSINESS.addressLine}. Call <a href={`tel:${BUSINESS.phoneTel}`}>{BUSINESS.phoneDisplay}</a>.
               </p>
               <div className="product-detail-actions">
-                <a className="btn btn-grad btn-lg" href={quoteHref}>Request a quote</a>
+                <ProductCartActions productId={product.id} />
                 <a className="btn btn-ghost btn-lg" href={product.categoryUrl}>Back to {product.category}</a>
                 {product.datasheet && (
                   <a className="btn btn-ghost btn-lg" href={product.datasheet} target="_blank" rel="noopener noreferrer">
@@ -86,12 +129,15 @@ export default function ProductPage() {
               <h2>More in {product.category}</h2>
               <div className="product-related-grid">
                 {related.map((item) => (
-                  <a className="product-related-card" href={productPath(item.slug)} key={item.slug}>
-                    <img src={item.image} alt={`${item.brand} ${item.name}`} />
-                    <span className="product-related-brand">{item.brand}</span>
-                    <strong>{item.name}</strong>
-                    <span>{item.price == null ? 'Get a quote' : `$${item.price.toLocaleString(undefined, { minimumFractionDigits: Number.isInteger(item.price) ? 0 : 2, maximumFractionDigits: 2 })}`}</span>
-                  </a>
+                  <article className="product-related-card" key={item.slug}>
+                    <a href={productPath(item.slug)}>
+                      <img src={item.image} alt={`${item.brand} ${item.name}`} />
+                      <span className="product-related-brand">{item.brand}</span>
+                      <strong>{item.name}</strong>
+                      <span>{item.price == null ? 'Get a quote' : `$${item.price.toLocaleString(undefined, { minimumFractionDigits: Number.isInteger(item.price) ? 0 : 2, maximumFractionDigits: 2 })}`}</span>
+                    </a>
+                    <AddToCartButton productId={item.id} />
+                  </article>
                 ))}
               </div>
             </section>
