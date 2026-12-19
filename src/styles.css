@@ -1,8 +1,8 @@
 @import "tailwindcss" source("../");
 
 @theme {
-  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
   --color-bg: #f6f6f4;
   --color-surface: #ffffff;
   --color-ink: #121212;
@@ -40,8 +40,8 @@
   --orange: #e06a2c;
   --coral: #e06a2c;
 
-  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: var(--sans);
   --hdisplay: var(--sans);
   --font-display: var(--sans);
@@ -119,9 +119,35 @@ h2,
 h3,
 h4 {
   font-family: var(--sans);
-  font-weight: 600;
-  letter-spacing: -0.035em;
   color: var(--ink);
+}
+
+h1 {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums,
+.fk-price,
+.prod-price .amt,
+.q-price,
+.product-detail-price,
+.sc-price,
+.product-specs-grid dd,
+.prod-spec,
+.fk-spec,
+.site-phone .num,
+[style*="--mono"] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
 .site-page {
