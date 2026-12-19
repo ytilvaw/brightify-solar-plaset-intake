@@ -24,8 +24,8 @@
   --ip-positive:          #1F8A5B;
 
   --ip-serif: var(--sans);
-  --ip-sans:  "Geist", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  --ip-mono:  "Geist Mono", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ip-sans:  "Plus Jakarta Sans", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --ip-mono:  "Plus Jakarta Sans", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 
   --field-gap: 20px;
   --field-pad: 14px 16px;
@@ -200,10 +200,10 @@ body.ip-portal {
 }
 .rail-head h1 {
   font-family: var(--ip-sans);
-  font-weight: 600;
+  font-weight: 800;
   font-size: 40px;
-  line-height: 1.0;
-  letter-spacing: -0.02em;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
   margin: 0 0 12px;
   color: var(--ip-ink);
 }
@@ -339,7 +339,7 @@ body.ip-portal {
   display: flex; justify-content: space-between;
   font-size: 12px; color: var(--ip-ink-2);
 }
-.summary-addons .a .p { color: var(--ip-coral); font-family: var(--ip-mono); font-size: 11px; }
+.summary-addons .a .p { color: var(--ip-coral); font-family: var(--ip-sans); font-size: 11px; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
 .summary-total {
   border-top: 1px solid var(--ip-rule);
   padding: 16px 18px;
@@ -356,6 +356,8 @@ body.ip-portal {
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--ip-ink);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 .summary-turn {
   padding: 12px 18px;
@@ -413,9 +415,9 @@ body.ip-portal {
 }
 .step-head h2 {
   font-family: var(--ip-sans);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 38px;
-  line-height: 1.02;
+  line-height: 1.1;
   letter-spacing: -0.02em;
   margin: 0 0 8px;
   color: var(--ip-ink);
@@ -523,7 +525,7 @@ textarea.ip-input { resize: vertical; min-height: 96px; line-height: 1.5; }
 .choice:active { transform: translateY(1px); }
 .choice .c-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .choice .c-name { font-family: var(--ip-sans); font-size: 21px; letter-spacing: -0.01em; color: var(--ip-ink); line-height: 1.05; }
-.choice .c-price { font-family: var(--ip-mono); font-size: 12px; color: var(--ip-ink-3); letter-spacing: 0.04em; }
+.choice .c-price { font-family: var(--ip-sans); font-size: 12px; color: var(--ip-ink-3); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
 .choice .c-desc { font-size: 12.5px; color: var(--ip-ink-3); line-height: 1.45; }
 .choice .c-mark {
   position: absolute; top: 14px; right: 14px;
@@ -584,7 +586,7 @@ textarea.ip-input { resize: vertical; min-height: 96px; line-height: 1.5; }
 .addon-row .a-text .a-name { font-size: 14px; font-weight: 500; color: var(--ip-ink); }
 .addon-row .a-text .a-desc { font-size: 12px; color: var(--ip-ink-3); margin-top: 2px; }
 .addon-row .a-right { display: flex; align-items: center; gap: 14px; }
-.addon-row .a-price { font-family: var(--ip-mono); font-size: 12px; color: var(--ip-coral); letter-spacing: 0.04em; }
+.addon-row .a-price { font-family: var(--ip-sans); font-size: 12px; color: var(--ip-coral); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
 .ip-toggle {
   width: 42px; height: 24px; border-radius: 999px;
   background: var(--ip-rule-strong); position: relative; flex: none;
@@ -728,8 +730,8 @@ textarea.ip-input { resize: vertical; min-height: 96px; line-height: 1.5; }
   transform: rotate(-45deg) translateY(-3px);
 }
 .confirm h2 {
-  font-family: var(--ip-sans); font-weight: 400;
-  font-size: 48px; line-height: 1; letter-spacing: -0.025em;
+  font-family: var(--ip-sans); font-weight: 700;
+  font-size: 48px; line-height: 1.1; letter-spacing: -0.02em;
   margin: 0 0 14px; color: var(--ip-ink);
 }
 .confirm h2 em {
@@ -843,9 +845,22 @@ textarea.ip-input { resize: vertical; min-height: 96px; line-height: 1.5; }
 .q-price,
 .product-detail-price,
 .sc-price {
-  font-family: var(--mono, "Geist Mono", ui-monospace, monospace) !important;
-  font-weight: 500;
+  font-family: var(--sans, "Plus Jakarta Sans", sans-serif) !important;
+  font-weight: 700;
   letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.home-hero h1,
+.product-detail-copy h1,
+.info-page h1,
+.cat-title,
+.h-hero h1,
+.search-page h1 {
+  font-family: var(--sans, "Plus Jakarta Sans", sans-serif);
+  font-weight: 800;
+  letter-spacing: -0.035em;
 }
 
 .explore-head h2,
@@ -853,14 +868,10 @@ textarea.ip-input { resize: vertical; min-height: 96px; line-height: 1.5; }
 .fk-name,
 .prod-name,
 .help h2,
-.drawer-hd h3,
-.home-hero h1,
-.product-detail-copy h1,
-.info-page h1,
-.cat-title {
-  font-family: var(--sans, "Geist", sans-serif);
-  font-weight: 600;
-  letter-spacing: -0.035em;
+.drawer-hd h3 {
+  font-family: var(--sans, "Plus Jakarta Sans", sans-serif);
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .media-solar,
