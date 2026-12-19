@@ -1,7 +1,8 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import '../store.css';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
+import AddToCartButton from './AddToCartButton';
 
 // ------------------------------------------------------------------
 // Brightify — Solar Panels category page
@@ -12,21 +13,6 @@ import SiteFooter from './SiteFooter';
 const Arrow = ({ size = 14 }: { size?: number }) => (
   <svg className="arrow" width={size} height={size} viewBox="0 0 14 14" fill="none">
     <path d="M2 7h10m0 0L8 3m4 4L8 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const Plus = () => (
-  <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-    <path d="M6.5 1.5v10M1.5 6.5h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-  </svg>
-);
-const Check = () => (
-  <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
-    <path d="M2.5 7.5l3 3 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const Close = () => (
-  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-    <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
   </svg>
 );
 
@@ -557,7 +543,7 @@ function TagPill({ tag }: { tag: string }) {
   );
 }
 
-function ProductCard({ p, inQuote, onToggle }: { p: Product; inQuote: boolean; onToggle: (id: string) => void }) {
+function ProductCard({ p }: { p: Product }) {
   return (
     <article className="prod-card">
       <div style={{ position: 'relative' }}>
@@ -609,111 +595,14 @@ function ProductCard({ p, inQuote, onToggle }: { p: Product; inQuote: boolean; o
             <span className="from">{p.pricePerW}</span>
             <span className="amt"><sup>$</sup>{p.price.toFixed(2)}<span className="per"> /panel</span></span>
           </div>
-          <button className={`btn-add${inQuote ? ' added' : ''}`} onClick={() => onToggle(p.id)}>
-            <span className="ic">{inQuote ? <Check /> : <Plus />}</span>
-            {inQuote ? 'Added' : 'Add to quote'}
-          </button>
+          <AddToCartButton productId={p.id} />
         </div>
       </div>
     </article>
   );
 }
 
-// ---- quote drawer ----
 
-function QuoteThumb() {
-  return <div className="q-thumb">{Array.from({ length: 12 }).map((_, i) => <span key={i}></span>)}</div>;
-}
-
-function Drawer({
-  open,
-  onClose,
-  items,
-  onRemove,
-  onClear,
-}: {
-  open: boolean;
-  onClose: () => void;
-  items: Product[];
-  onRemove: (id: string) => void;
-  onClear: () => void;
-}) {
-  const waMsg = useMemo(() => {
-    if (!items.length) return '';
-    const lines = items.map((p) => `• ${p.brand} ${p.model} (${p.watt}W, ${p.tech}) — $${p.price.toFixed(2)}/panel`);
-    return encodeURIComponent(`Hi Brightify, I'd like a quote on these solar panels:\n${lines.join('\n')}`);
-  }, [items]);
-
-  const emailMsg = useMemo(() => {
-    if (!items.length) return '';
-    const lines = items.map((p) => `• ${p.brand} ${p.model} (${p.watt}W, ${p.tech}) — $${p.price.toFixed(2)}/panel`);
-    const body = encodeURIComponent(`Hi Brightify,\n\nI'd like a quote on these solar panels:\n\n${lines.join('\n')}\n\nThank you.`);
-    const subject = encodeURIComponent('Quote request — Solar Panels');
-    return `mailto:info@brightifysolar.com?subject=${subject}&body=${body}`;
-  }, [items]);
-
-  return (
-    <>
-      <div className={`drawer-scrim${open ? ' show' : ''}`} onClick={onClose}></div>
-      <aside className={`drawer${open ? ' show' : ''}`} aria-hidden={!open}>
-        <div className="drawer-hd">
-          <h3>Your quote{items.length ? ` · ${items.length}` : ''}</h3>
-          <button className="drawer-close" onClick={onClose} aria-label="Close"><Close /></button>
-        </div>
-        <div className="drawer-body">
-          {items.length === 0 ? (
-            <div className="drawer-empty">No panels added yet.<br />Tap "Add to quote" on any panel to start.</div>
-          ) : (
-            items.map((p) => (
-              <div className="q-item" key={p.id}>
-                <QuoteThumb />
-                <div className="q-meta">
-                  <div className="nm">{p.brand} {p.name}</div>
-                  <div className="sp">{p.watt} W · {p.tech} · {p.productWarranty}</div>
-                  <span className="q-remove" onClick={() => onRemove(p.id)}>Remove</span>
-                </div>
-                <div className="q-price">${p.price}</div>
-              </div>
-            ))
-          )}
-        </div>
-        <div className="drawer-ft">
-          <p className="drawer-note">
-            We quote complete systems — we'll confirm panel pricing, racking, inverter and shipping,
-            and include permit plans if you need them.
-          </p>
-          <div style={{ display: 'flex', gap: 8, width: '100%' }}>
-            <a
-              className="btn btn-grad btn-lg"
-              style={{ flex: 1, justifyContent: 'center', pointerEvents: items.length ? 'auto' : 'none', opacity: items.length ? 1 : 0.5 }}
-              href={items.length ? `https://wa.me/14084643739?text=${waMsg}` : undefined}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              WhatsApp <Arrow />
-            </a>
-            <a
-              className="btn btn-grad btn-lg"
-              style={{ flex: 1, justifyContent: 'center', pointerEvents: items.length ? 'auto' : 'none', opacity: items.length ? 1 : 0.5 }}
-              href={items.length ? emailMsg : undefined}
-            >
-              Email <Arrow />
-            </a>
-          </div>
-          {items.length > 0 && (
-            <button className="btn btn-ghost" style={{ width: '100%', justifyContent: 'center' }} onClick={onClear}>
-              Clear quote
-            </button>
-          )}
-        </div>
-      </aside>
-    </>
-  );
-}
-
-
-// ---- localStorage key ----
-const STORE_KEY = 'brightify_quote_v1';
 
 // ---- page ----
 
@@ -722,26 +611,9 @@ export default function SolarPanelsPage() {
   const [use, setUse] = useState('all');
   const [sort, setSort] = useState('price-asc');
   const [query, setQuery] = useState('');
-  const [quote, setQuote] = useState<string[]>([]);
-  const [quoteReady, setQuoteReady] = useState(false);
-  const [drawer, setDrawer] = useState(false);
 
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORE_KEY);
-      if (stored) setQuote(JSON.parse(stored) as string[]);
-    } catch { /* noop */ }
-    setQuoteReady(true);
-  }, []);
 
-  useEffect(() => {
-    if (!quoteReady) return;
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(quote)); } catch { /* noop */ }
-  }, [quote, quoteReady]);
 
-  const toggle = (id: string) => setQuote((q) => q.includes(id) ? q.filter((x) => x !== id) : [...q, id]);
-  const remove = (id: string) => setQuote((q) => q.filter((x) => x !== id));
-  const clear = () => setQuote([]);
 
   const filtered = useMemo(() => {
     const qq = query.trim().toLowerCase();
@@ -757,14 +629,11 @@ export default function SolarPanelsPage() {
     return list;
   }, [tag, use, sort, query]);
 
-  const quoteItems = useMemo(() => quote.map((id) => PRODUCTS.find((p) => p.id === id)).filter((p): p is Product => Boolean(p)), [quote]);
 
   return (
     <>
       <SiteHeader
         active="solar"
-        quoteCount={quote.length}
-        onQuote={() => setDrawer(true)}
         search={query}
         onSearchChange={setQuery}
         onSearchSubmit={() => { /* filter in place */ }}
@@ -825,7 +694,7 @@ export default function SolarPanelsPage() {
               </div>
             ) : (
               filtered.map((p) => (
-                <ProductCard key={p.id} p={p} inQuote={quote.includes(p.id)} onToggle={toggle} />
+                <ProductCard key={p.id} p={p} />
               ))
             )}
           </div>
@@ -853,13 +722,6 @@ export default function SolarPanelsPage() {
       <SiteFooter />
       <WhatsAppFab />
 
-      <div className={`quote-bar${quote.length ? ' show' : ''}`}>
-        <span className="qb-count"><span className="qb-badge">{quote.length}</span> panel{quote.length === 1 ? '' : 's'} in your quote</span>
-        <button className="qb-review" onClick={() => setDrawer(true)}>Review</button>
-        <a className="btn btn-grad btn-sm" href="#" onClick={(e) => { e.preventDefault(); setDrawer(true); }}>Request quote <Arrow /></a>
-      </div>
-
-      <Drawer open={drawer} onClose={() => setDrawer(false)} items={quoteItems} onRemove={remove} onClear={clear} />
     </>
   );
 }

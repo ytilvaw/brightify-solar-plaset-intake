@@ -1,7 +1,8 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import '../store.css';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
+import AddToCartButton from './AddToCartButton';
 
 // ------------------------------------------------------------------
 // Brightify — Inverters category page
@@ -10,21 +11,6 @@ import SiteFooter from './SiteFooter';
 const Arrow = ({ size = 14 }: { size?: number }) => (
   <svg className="arrow" width={size} height={size} viewBox="0 0 14 14" fill="none">
     <path d="M2 7h10m0 0L8 3m4 4L8 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const Plus = () => (
-  <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-    <path d="M6.5 1.5v10M1.5 6.5h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-  </svg>
-);
-const Check = () => (
-  <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
-    <path d="M2.5 7.5l3 3 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const Close = () => (
-  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-    <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
   </svg>
 );
 
@@ -574,7 +560,7 @@ function TagPill({ tag }: { tag: string }) {
 
 // ---- product card ----
 
-function InverterCard({ p, inQuote, onToggle }: { p: Inverter; inQuote: boolean; onToggle: (id: string) => void }) {
+function InverterCard({ p }: { p: Inverter }) {
   return (
     <article className="prod-card">
       <div style={{ position: 'relative' }}>
@@ -645,135 +631,23 @@ function InverterCard({ p, inQuote, onToggle }: { p: Inverter; inQuote: boolean;
               <span className="amt" style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--ink-2)' }}>Get a quote</span>
             )}
           </div>
-          <button className={`btn-add${inQuote ? ' added' : ''}`} onClick={() => onToggle(p.id)}>
-            <span className="ic">{inQuote ? <Check /> : <Plus />}</span>
-            {inQuote ? 'Added' : 'Add to quote'}
-          </button>
+          <AddToCartButton productId={p.id} />
         </div>
       </div>
     </article>
   );
 }
 
-// ---- quote drawer ----
 
-function QuoteThumb() {
-  return (
-    <div style={{ width: 44, height: 44, borderRadius: 8, background: 'var(--paper-2)', border: '1px solid var(--rule)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-      <svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--ink-3)' }}>
-        <rect x="8" y="10" width="32" height="28" rx="3" />
-        <path d="M14 24c2-6 4-6 6 0s4 6 6 0 4-6 6 0" />
-        <path d="M14 33h8" />
-      </svg>
-    </div>
-  );
-}
-
-function Drawer({
-  open, onClose, items, onRemove, onClear,
-}: {
-  open: boolean; onClose: () => void; items: Inverter[]; onRemove: (id: string) => void; onClear: () => void;
-}) {
-  const waMsg = useMemo(() => {
-    if (!items.length) return '';
-    const lines = items.map(p => `• ${p.brand} ${p.model} (${p.kw}kW, ${p.phase})${p.price ? ` — $${p.price.toLocaleString()}/unit` : ' — pricing TBD'}`);
-    return encodeURIComponent(`Hi Brightify, I'd like a quote on these inverters:\n${lines.join('\n')}`);
-  }, [items]);
-
-  const emailMsg = useMemo(() => {
-    if (!items.length) return '';
-    const lines = items.map(p => `• ${p.brand} ${p.model} (${p.kw}kW, ${p.phase})${p.price ? ` — $${p.price.toLocaleString()}/unit` : ' — pricing TBD'}`);
-    const body = encodeURIComponent(`Hi Brightify,\n\nI'd like a quote on these inverters:\n\n${lines.join('\n')}\n\nThank you.`);
-    const subject = encodeURIComponent('Quote request — Inverters');
-    return `mailto:info@brightifysolar.com?subject=${subject}&body=${body}`;
-  }, [items]);
-
-  return (
-    <>
-      <div className={`drawer-scrim${open ? ' show' : ''}`} onClick={onClose}></div>
-      <aside className={`drawer${open ? ' show' : ''}`} aria-hidden={!open}>
-        <div className="drawer-hd">
-          <h3>Your quote{items.length ? ` · ${items.length}` : ''}</h3>
-          <button className="drawer-close" onClick={onClose} aria-label="Close"><Close /></button>
-        </div>
-        <div className="drawer-body">
-          {items.length === 0 ? (
-            <div className="drawer-empty">No inverters added yet.<br />Tap "Add to quote" on any inverter to start.</div>
-          ) : (
-            items.map((p) => (
-              <div className="q-item" key={p.id}>
-                <QuoteThumb />
-                <div className="q-meta">
-                  <div className="nm">{p.brand} {p.name}</div>
-                  <div className="sp">{p.kw} kW · {p.phase} · {p.warranty}</div>
-                  <span className="q-remove" onClick={() => onRemove(p.id)}>Remove</span>
-                </div>
-                <div className="q-price">{p.price ? `$${p.price.toLocaleString()}` : 'Quote'}</div>
-              </div>
-            ))
-          )}
-        </div>
-        <div className="drawer-ft">
-          <p className="drawer-note">
-            We'll confirm inverter pricing, confirm compatibility with your battery and panel selection, and include shipping.
-          </p>
-          <div style={{ display: 'flex', gap: 8, width: '100%' }}>
-            <a
-              className="btn btn-grad btn-lg"
-              style={{ flex: 1, justifyContent: 'center', pointerEvents: items.length ? 'auto' : 'none', opacity: items.length ? 1 : 0.5 }}
-              href={items.length ? `https://wa.me/14084643739?text=${waMsg}` : undefined}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              WhatsApp <Arrow />
-            </a>
-            <a
-              className="btn btn-grad btn-lg"
-              style={{ flex: 1, justifyContent: 'center', pointerEvents: items.length ? 'auto' : 'none', opacity: items.length ? 1 : 0.5 }}
-              href={items.length ? emailMsg : undefined}
-            >
-              Email <Arrow />
-            </a>
-          </div>
-          {items.length > 0 && (
-            <button className="btn btn-ghost" style={{ width: '100%', justifyContent: 'center' }} onClick={onClear}>
-              Clear quote
-            </button>
-          )}
-        </div>
-      </aside>
-    </>
-  );
-}
-
-
-const STORE_KEY = 'brightify_inv_quote_v1';
 
 export default function InvertersPage() {
   const [type, setType] = useState('all');
   const [brand, setBrand] = useState('all');
   const [sort, setSort] = useState('kw-asc');
   const [query, setQuery] = useState('');
-  const [quote, setQuote] = useState<string[]>([]);
-  const [quoteReady, setQuoteReady] = useState(false);
-  const [drawer, setDrawer] = useState(false);
 
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORE_KEY);
-      if (stored) setQuote(JSON.parse(stored) as string[]);
-    } catch { /* noop */ }
-    setQuoteReady(true);
-  }, []);
 
-  useEffect(() => {
-    if (!quoteReady) return;
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(quote)); } catch { /* noop */ }
-  }, [quote, quoteReady]);
 
-  const toggle = (id: string) => setQuote(q => q.includes(id) ? q.filter(x => x !== id) : [...q, id]);
-  const remove = (id: string) => setQuote(q => q.filter(x => x !== id));
-  const clear = () => setQuote([]);
 
   const filtered = useMemo(() => {
     const qq = query.trim().toLowerCase();
@@ -789,14 +663,11 @@ export default function InvertersPage() {
     return list;
   }, [type, brand, sort, query]);
 
-  const quoteItems = useMemo(() => quote.map(id => INVERTERS.find(p => p.id === id)).filter((p): p is Inverter => Boolean(p)), [quote]);
 
   return (
     <>
       <SiteHeader
         active="inverter"
-        quoteCount={quote.length}
-        onQuote={() => setDrawer(true)}
         search={query}
         onSearchChange={setQuery}
         onSearchSubmit={() => { /* filter in place */ }}
@@ -846,7 +717,7 @@ export default function InvertersPage() {
               </div>
             ) : (
               filtered.map(p => (
-                <InverterCard key={p.id} p={p} inQuote={quote.includes(p.id)} onToggle={toggle} />
+                <InverterCard key={p.id} p={p} />
               ))
             )}
           </div>
@@ -874,13 +745,6 @@ export default function InvertersPage() {
       <SiteFooter />
       <WhatsAppFab />
 
-      <div className={`quote-bar${quote.length ? ' show' : ''}`}>
-        <span className="qb-count"><span className="qb-badge">{quote.length}</span> inverter{quote.length === 1 ? '' : 's'} in your quote</span>
-        <button className="qb-review" onClick={() => setDrawer(true)}>Review</button>
-        <a className="btn btn-grad btn-sm" href="#" onClick={e => { e.preventDefault(); setDrawer(true); }}>Request quote <Arrow /></a>
-      </div>
-
-      <Drawer open={drawer} onClose={() => setDrawer(false)} items={quoteItems} onRemove={remove} onClear={clear} />
     </>
   );
 }

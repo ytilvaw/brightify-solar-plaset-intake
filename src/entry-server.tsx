@@ -1,6 +1,7 @@
 import { renderToString } from 'react-dom/server'
 import App from './App'
 import { LocationProvider, normalizePathname } from './lib/location'
+import { CartProvider } from './lib/cartContext'
 import './styles.css'
 import './store.css'
 import {
@@ -15,7 +16,9 @@ export function render(url: string): string {
   const pathname = normalizePathname(parsed.pathname)
   return renderToString(
     <LocationProvider value={{ pathname, search: parsed.search }}>
-      <App enableAnalytics={false} />
+      <CartProvider>
+        <App enableAnalytics={false} />
+      </CartProvider>
     </LocationProvider>,
   )
 }

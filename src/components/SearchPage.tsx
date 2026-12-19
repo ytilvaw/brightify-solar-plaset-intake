@@ -4,6 +4,7 @@ import SiteHeader from './SiteHeader';
 import { searchCatalog, CatalogItem } from '../lib/catalog';
 import SiteFooter from './SiteFooter';
 import WhatsAppFab from './WhatsAppFab';
+import AddToCartButton from './AddToCartButton';
 import { useAppLocation } from '../lib/location';
 
 const Arrow = ({ size = 14 }: { size?: number }) => (
@@ -24,20 +25,23 @@ const CATEGORY_COLORS: Record<string, { bg: string; color: string }> = {
 function ResultCard({ item }: { item: CatalogItem }) {
   const cat = CATEGORY_COLORS[item.category] ?? { bg: 'rgba(18,18,18,0.06)', color: '#3f3f46' };
   return (
-    <a href={item.productUrl} className="search-card">
-      <div className="sc-img">
-        <img src={item.image} alt={item.name} loading="lazy" />
-      </div>
-      <div className="sc-body">
-        <span className="sc-cat" style={{ background: cat.bg, color: cat.color }}>{item.category}</span>
-        <div className="sc-brand">{item.brand}</div>
-        <div className="sc-name">{item.name}</div>
-        {item.price != null
-          ? <div className="sc-price">${item.price.toLocaleString(undefined, { minimumFractionDigits: Number.isInteger(item.price) ? 0 : 2, maximumFractionDigits: 2 })}</div>
-          : <div className="sc-price sc-price--quote">Get a quote</div>}
-      </div>
-      <div className="sc-go"><Arrow /></div>
-    </a>
+    <article className="search-card">
+      <a href={item.productUrl} className="sc-link">
+        <div className="sc-img">
+          <img src={item.image} alt={item.name} loading="lazy" />
+        </div>
+        <div className="sc-body">
+          <span className="sc-cat" style={{ background: cat.bg, color: cat.color }}>{item.category}</span>
+          <div className="sc-brand">{item.brand}</div>
+          <div className="sc-name">{item.name}</div>
+          {item.price != null
+            ? <div className="sc-price">${item.price.toLocaleString(undefined, { minimumFractionDigits: Number.isInteger(item.price) ? 0 : 2, maximumFractionDigits: 2 })}</div>
+            : <div className="sc-price sc-price--quote">Get a quote</div>}
+        </div>
+        <div className="sc-go"><Arrow /></div>
+      </a>
+      <AddToCartButton productId={item.id} />
+    </article>
   );
 }
 
