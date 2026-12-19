@@ -248,7 +248,7 @@ function ProductCard({ p, inQuote, onToggle }: { p: OffGridProduct; inQuote: boo
     <article className="prod-card">
       <div style={{ position: 'relative' }}>
         <a href={`/products/${p.id}`} aria-label={p.name}>
-          <div style={{ height: '420px', background: '#f5f6f8', borderRadius: '12px 12px 0 0', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+          <div style={{ height: '420px', background: '#f0f0ec', borderRadius: '12px 12px 0 0', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
             <img
               src={p.image}
               alt={p.name}
@@ -260,7 +260,7 @@ function ProductCard({ p, inQuote, onToggle }: { p: OffGridProduct; inQuote: boo
       </div>
       <div className="prod-body">
         <div className="prod-specs" style={{ marginBottom: '6px' }}>
-          <span className="prod-spec" style={{ background: 'rgba(255,201,60,0.12)', color: '#a06000', borderColor: 'rgba(255,201,60,0.3)' }}>Whole-Home Backup</span>
+          <span className="prod-spec" style={{ background: 'rgba(224,106,44,0.10)', color: '#c85a20', borderColor: 'rgba(224,106,44,0.22)' }}>Whole-Home Backup</span>
           <span className="prod-spec">{p.outputKw} kW Output</span>
           <span className="prod-spec">{p.capacityKwh} kWh Battery</span>
         </div>
@@ -426,7 +426,7 @@ export default function OffGridPage() {
             <a href="/#explore">Shop</a><span className="sep">/</span>
             <span className="here">Off-Grid</span>
           </div>
-          <h1 className="cat-title" style={{ fontFamily: 'var(--hdisplay)' }}>Off-Grid &amp; Whole-Home Backup</h1>
+          <h1 className="cat-title">Off-Grid &amp; Whole-Home Backup</h1>
         </div>
       </section>
 

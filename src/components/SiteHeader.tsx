@@ -179,8 +179,7 @@ export default function SiteHeader({
         <div className="site-row1">
           <div className="wrap">
             <a href="/" className="site-brand">
-              <img className="mark" src="/brightify-logo.png" alt="Brightify" />
-              <span>BRIGHTIFY</span>
+              <img className="mark" src="/brightify-logo.png" alt="Brightify Solar" />
             </a>
             <div className="site-search">
               <form onSubmit={submit}>

@@ -4,6 +4,7 @@ import ReactDOM from 'react-dom/client'
 import App from './App'
 import { LocationProvider } from './lib/location'
 import './styles.css'
+import './store.css'
 
 const rootEl = document.getElementById('root')!
 

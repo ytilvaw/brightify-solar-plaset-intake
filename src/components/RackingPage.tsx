@@ -207,10 +207,10 @@ const SORTS: [string, string][] = [
 function TagPill({ tag }: { tag: string }) {
   const map: Record<string, [string, React.CSSProperties]> = {
     rail:      ['Rail',      { background: 'rgba(30,100,220,0.07)', color: '#1a4fb5', borderColor: 'rgba(30,100,220,0.2)' }],
-    clamp:     ['Clamp',     { background: 'rgba(255,201,60,0.12)', color: '#a06000', borderColor: 'rgba(255,201,60,0.3)' }],
+    clamp:     ['Clamp',     { background: 'rgba(224,106,44,0.10)', color: '#c85a20', borderColor: 'rgba(224,106,44,0.22)' }],
     anchor:    ['Anchor',    { background: 'rgba(60,180,80,0.08)', color: '#1a6b2a', borderColor: 'rgba(60,180,80,0.2)' }],
     hardware:  ['Hardware',  { background: '#f0f0f2', color: '#333', borderColor: '#ddd' }],
-    grounding: ['Grounding', { background: 'rgba(255,85,119,0.08)', color: '#b0003a', borderColor: 'rgba(255,85,119,0.2)' }],
+    grounding: ['Grounding', { background: 'rgba(18,18,18,0.06)', color: '#3f3f46', borderColor: 'rgba(18,18,18,0.12)' }],
   };
   const entry = map[tag];
   if (!entry) return null;
@@ -443,7 +443,7 @@ export default function RackingPage() {
             <a href="/#explore">Shop</a><span className="sep">/</span>
             <span className="here">Racking &amp; Mounting</span>
           </div>
-          <h1 className="cat-title" style={{ fontFamily: 'var(--hdisplay)' }}>Racking &amp; Mounting</h1>
+          <h1 className="cat-title">Racking &amp; Mounting</h1>
         </div>
       </section>
 

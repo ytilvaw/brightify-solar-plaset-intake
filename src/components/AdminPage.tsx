@@ -13,11 +13,11 @@ function AdminKeyForm(props: {
   const [value, setValue] = useState('')
 
   return (
-    <section className="mx-auto max-w-xl rounded-[36px] border border-[#ececf0] bg-white p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] md:p-8">
-      <h1 className="text-3xl font-semibold tracking-[-0.03em] text-[#18181b]">
+    <section className="mx-auto max-w-xl rounded-xl border border-[#e4e4e0] bg-white p-6 shadow-[0_1px_2px_rgba(18,18,18,0.04)] md:p-8">
+      <h1 className="text-3xl font-semibold tracking-[-0.03em] text-[#121212]">
         Submission Review
       </h1>
-      <p className="mt-3 text-base leading-7 text-[#666674]">
+      <p className="mt-3 text-base leading-7 text-[#6b6b73]">
         Enter the admin access key to review saved intake submissions and uploaded images.
       </p>
 
@@ -42,7 +42,7 @@ function AdminKeyForm(props: {
         </div>
 
         <button
-          className="inline-flex items-center justify-center rounded-full bg-[#f3a43a] px-6 py-3 text-sm font-semibold uppercase tracking-[0.22em] text-white shadow-[0_12px_30px_rgba(243,164,58,0.18)] transition hover:bg-[#e8982a]"
+          className="inline-flex items-center justify-center rounded-[10px] bg-[#121212] px-6 py-3 text-sm font-semibold tracking-[-0.01em] text-white  transition hover:bg-[#2a2a2a]"
           type="submit"
         >
           Open Review
@@ -65,37 +65,37 @@ function SubmissionCard(props: {
   )
 
   return (
-    <article className="rounded-[32px] border border-[#ececf0] bg-white p-6 shadow-[0_18px_50px_rgba(15,23,42,0.05)]">
-      <div className="flex flex-col gap-3 border-b border-[#ececf0] pb-5 md:flex-row md:items-start md:justify-between">
+    <article className="rounded-xl border border-[#e4e4e0] bg-white p-6 shadow-[0_1px_2px_rgba(18,18,18,0.04)]">
+      <div className="flex flex-col gap-3 border-b border-[#e4e4e0] pb-5 md:flex-row md:items-start md:justify-between">
         <div>
-          <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#18181b]">
+          <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#121212]">
             {submission.contactName}
           </h2>
-          <p className="mt-1 text-sm text-[#666674]">
+          <p className="mt-1 text-sm text-[#6b6b73]">
             {submission.siteAddress}
           </p>
         </div>
-        <div className="text-sm text-[#666674]">
+        <div className="text-sm text-[#6b6b73]">
           <div>{formatDate(submission.submittedAt)}</div>
-          <div className="mt-1 font-mono text-xs text-[#8a8a98]">
+          <div className="mt-1 font-mono text-xs text-[#6b6b73]">
             {submission.submissionId}
           </div>
         </div>
       </div>
 
       <div className="mt-5 grid gap-4 md:grid-cols-2">
-        <div className="rounded-[24px] bg-[#fafafa] p-4">
+        <div className="rounded-xl bg-[#f6f6f4] p-4">
           <p className="field-label">Contact</p>
-          <div className="mt-3 space-y-2 text-sm text-[#2d2d34]">
+          <div className="mt-3 space-y-2 text-sm text-[#3f3f46]">
             <p>Requester: {submission.requesterType || '—'}</p>
             <p>{submission.email}</p>
             <p>{submission.phone}</p>
             <p>{submission.companyName || 'No company provided'}</p>
           </div>
         </div>
-        <div className="rounded-[24px] bg-[#fafafa] p-4">
+        <div className="rounded-xl bg-[#f6f6f4] p-4">
           <p className="field-label">System</p>
-          <div className="mt-3 space-y-2 text-sm text-[#2d2d34]">
+          <div className="mt-3 space-y-2 text-sm text-[#3f3f46]">
             <p>Panels: {submission.desiredSystemSize}</p>
             <p>Roof: {submission.roofType || '—'}</p>
             <p>Panel: {submission.solarPanel || '—'}</p>
@@ -107,9 +107,9 @@ function SubmissionCard(props: {
       </div>
 
       {submission.notes ? (
-        <div className="mt-4 rounded-[24px] bg-[#fafafa] p-4">
+        <div className="mt-4 rounded-xl bg-[#f6f6f4] p-4">
           <p className="field-label">Notes</p>
-          <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-[#2d2d34]">
+          <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-[#3f3f46]">
             {submission.notes}
           </p>
         </div>
@@ -118,7 +118,7 @@ function SubmissionCard(props: {
       <div className="mt-5">
         <div className="flex items-center justify-between gap-4">
           <p className="field-label">Uploaded Files</p>
-          <span className="text-sm text-[#666674]">
+          <span className="text-sm text-[#6b6b73]">
             {submission.uploads.length} file{submission.uploads.length === 1 ? '' : 's'}
           </span>
         </div>
@@ -127,7 +127,7 @@ function SubmissionCard(props: {
           <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {imageEntries.map((upload) => (
               <figure
-                className="overflow-hidden rounded-[24px] border border-[#ececf0] bg-[#fafafa]"
+                className="overflow-hidden rounded-xl border border-[#e4e4e0] bg-[#f6f6f4]"
                 key={upload.pathname}
               >
                 <img
@@ -136,8 +136,8 @@ function SubmissionCard(props: {
                   src={`/api/admin/blob?pathname=${encodeURIComponent(upload.pathname)}&key=${encodeURIComponent(adminKey)}`}
                 />
                 <figcaption className="space-y-1 px-4 py-3 text-sm">
-                  <div className="font-semibold text-[#18181b]">{upload.label}</div>
-                  <div className="truncate text-[#666674]">{upload.originalName}</div>
+                  <div className="font-semibold text-[#121212]">{upload.label}</div>
+                  <div className="truncate text-[#6b6b73]">{upload.originalName}</div>
                 </figcaption>
               </figure>
             ))}
@@ -148,24 +148,24 @@ function SubmissionCard(props: {
           <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {documentEntries.map((upload) => (
               <a
-                className="rounded-[24px] border border-[#ececf0] bg-[#fafafa] p-4 transition hover:border-[#d8d8de] hover:bg-white"
+                className="rounded-xl border border-[#e4e4e0] bg-[#f6f6f4] p-4 transition hover:border-[#d0d0ca] hover:bg-white"
                 href={`/api/admin/blob?pathname=${encodeURIComponent(upload.pathname)}&key=${encodeURIComponent(adminKey)}`}
                 key={upload.pathname}
                 rel="noreferrer"
                 target="_blank"
               >
-                <p className="text-[0.72rem] font-bold uppercase tracking-[0.16em] text-[#7a7a86]">
+                <p className="text-[0.72rem] font-bold tracking-[0.08em] text-[#6b6b73]">
                   {upload.label}
                 </p>
-                <p className="mt-3 text-sm font-medium text-[#18181b]">{upload.originalName}</p>
-                <p className="mt-2 text-sm text-[#666674]">Open file</p>
+                <p className="mt-3 text-sm font-medium text-[#121212]">{upload.originalName}</p>
+                <p className="mt-2 text-sm text-[#6b6b73]">Open file</p>
               </a>
             ))}
           </div>
         ) : null}
 
         {!submission.uploads.length ? (
-          <div className="mt-4 rounded-[24px] border border-dashed border-[#d7d7dd] bg-[#fafafa] px-4 py-8 text-sm text-[#777785]">
+          <div className="mt-4 rounded-xl border border-dashed border-[#d0d0ca] bg-[#f6f6f4] px-4 py-8 text-sm text-[#6b6b73]">
             No files uploaded with this submission.
           </div>
         ) : null}
@@ -245,26 +245,26 @@ export default function AdminPage() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 pb-18 pt-6 sm:px-6 lg:px-8">
-      <section className="rounded-[36px] border border-[#ececf0] bg-white p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] md:p-8">
+      <section className="rounded-xl border border-[#e4e4e0] bg-white p-6 shadow-[0_1px_2px_rgba(18,18,18,0.04)] md:p-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <h1 className="text-4xl font-semibold tracking-[-0.04em] text-[#18181b]">
+            <h1 className="text-4xl font-semibold tracking-[-0.04em] text-[#121212]">
               Submission Review
             </h1>
-            <p className="mt-3 max-w-2xl text-base leading-7 text-[#666674]">
+            <p className="mt-3 max-w-2xl text-base leading-7 text-[#6b6b73]">
               Review saved planset requests, image uploads, and intake notes from one place.
             </p>
           </div>
 
           <div className="flex gap-3">
             <a
-              className="rounded-full border border-[#ececf0] px-4 py-2 text-sm text-[#666674] transition hover:border-[#d7d7dd] hover:text-[#18181b]"
+              className="rounded-[10px] border border-[#e4e4e0] px-4 py-2 text-sm text-[#6b6b73] transition hover:border-[#d0d0ca] hover:text-[#121212]"
               href="/orders"
             >
               Orders
             </a>
             <button
-              className="rounded-full border border-[#ececf0] px-4 py-2 text-sm text-[#666674] transition hover:border-[#d7d7dd] hover:text-[#18181b]"
+              className="rounded-[10px] border border-[#e4e4e0] px-4 py-2 text-sm text-[#6b6b73] transition hover:border-[#d0d0ca] hover:text-[#121212]"
               onClick={() => {
                 localStorage.removeItem('adminAccessKey')
                 setAdminKey('')
@@ -278,19 +278,19 @@ export default function AdminPage() {
       </section>
 
       {error ? (
-        <div className="mt-6 rounded-[24px] border border-rose-200 bg-rose-50 px-5 py-4 text-sm leading-6 text-rose-700">
+        <div className="mt-6 rounded-xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm leading-6 text-rose-700">
           {error}
         </div>
       ) : null}
 
       {loading ? (
-        <div className="mt-6 rounded-[24px] border border-[#ececf0] bg-white px-5 py-8 text-sm text-[#666674] shadow-[0_16px_40px_rgba(15,23,42,0.04)]">
+        <div className="mt-6 rounded-xl border border-[#e4e4e0] bg-white px-5 py-8 text-sm text-[#6b6b73] shadow-[0_1px_2px_rgba(18,18,18,0.04)]">
           Loading submissions...
         </div>
       ) : null}
 
       {!loading && !error && submissions.length === 0 ? (
-        <div className="mt-6 rounded-[24px] border border-[#ececf0] bg-white px-5 py-8 text-sm text-[#666674] shadow-[0_16px_40px_rgba(15,23,42,0.04)]">
+        <div className="mt-6 rounded-xl border border-[#e4e4e0] bg-white px-5 py-8 text-sm text-[#6b6b73] shadow-[0_1px_2px_rgba(18,18,18,0.04)]">
           No submissions found yet.
         </div>
       ) : null}

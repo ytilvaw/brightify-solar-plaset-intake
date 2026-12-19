@@ -7,7 +7,6 @@ export default function SiteFooter() {
         <div className="col">
           <div className="brand-foot">
             <img className="mark" src="/brightify-logo.png" alt="Brightify Solar" />
-            <span className="wm">BRIGHTIFY</span>
           </div>
           <p className="foot-tag">
             Solar gear and permit design for installers and DIY homeowners — from first panel

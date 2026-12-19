@@ -37,7 +37,7 @@ export default function MultiFileUploadCard(props: MultiFileUploadCardProps) {
   const hasFiles = selectedFiles.length > 0
 
   return (
-    <label className="group block cursor-pointer rounded-[28px] border border-[#e9e9ed] bg-white p-4 transition hover:border-[#d8d8de] hover:bg-white">
+    <label className="group block cursor-pointer rounded-xl border border-[#e4e4e0] bg-white p-4 transition hover:border-[#d0d0ca] hover:bg-white">
       <input
         accept={accept}
         className="hidden"
@@ -49,13 +49,13 @@ export default function MultiFileUploadCard(props: MultiFileUploadCardProps) {
 
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-[0.72rem] font-bold uppercase tracking-[0.16em] text-[#7a7a86]">
+          <p className="text-[0.72rem] font-bold tracking-[0.08em] text-[#6b6b73]">
             {label}
           </p>
-          <p className="mt-2 text-sm leading-6 text-[#666674]">{hint}</p>
+          <p className="mt-2 text-sm leading-6 text-[#6b6b73]">{hint}</p>
         </div>
 
-        <div className="rounded-full border border-[#ececf0] bg-[#fafafa] px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[#666674] transition group-hover:border-[#d8d8de] group-hover:text-[#18181b]">
+        <div className="rounded-[10px] border border-[#e4e4e0] bg-[#f6f6f4] px-3 py-1 text-[0.68rem] font-semibold tracking-[0.08em] text-[#6b6b73] transition group-hover:border-[#d0d0ca] group-hover:text-[#121212]">
           {hasFiles ? 'Replace' : 'Add Files'}
         </div>
       </div>
@@ -64,7 +64,7 @@ export default function MultiFileUploadCard(props: MultiFileUploadCardProps) {
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {selectedFiles.map((selectedFile) => (
             <div
-              className="overflow-hidden rounded-[22px] border border-[#ececf0] bg-white"
+              className="overflow-hidden rounded-lg border border-[#e4e4e0] bg-white"
               key={`${selectedFile.file?.name ?? 'file'}-${selectedFile.file?.lastModified ?? 0}`}
             >
               {selectedFile.previewUrl ? (
@@ -75,7 +75,7 @@ export default function MultiFileUploadCard(props: MultiFileUploadCardProps) {
                 />
               ) : null}
 
-              <div className="flex items-center justify-between gap-4 px-4 py-3 text-xs text-[#666674]">
+              <div className="flex items-center justify-between gap-4 px-4 py-3 text-xs text-[#6b6b73]">
                 <span className="truncate">{selectedFile.file?.name}</span>
                 <span className="shrink-0">
                   {selectedFile.file ? formatFileSize(selectedFile.file.size) : null}
@@ -85,7 +85,7 @@ export default function MultiFileUploadCard(props: MultiFileUploadCardProps) {
           ))}
         </div>
       ) : (
-        <div className="mt-4 rounded-[22px] border border-dashed border-[#d7d7dd] bg-[#fafafa] px-4 py-8 text-center text-sm text-[#777785]">
+        <div className="mt-4 rounded-lg border border-dashed border-[#d0d0ca] bg-[#f6f6f4] px-4 py-8 text-center text-sm text-[#6b6b73]">
           {emptyStateLabel}
         </div>
       )}
