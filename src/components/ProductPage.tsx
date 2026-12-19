@@ -77,13 +77,10 @@ export default function ProductPage() {
       <SiteHeader />
       <main className="product-page">
         <div className="wrap">
-          <nav className="crumb product-crumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span className="sep">/</span>
-            <a href={product.categoryUrl}>{product.category}</a>
-            <span className="sep">/</span>
-            <span className="here">{product.name}</span>
-          </nav>
+          <a className="product-back" href={product.categoryUrl}>
+            <span className="product-back-arrow" aria-hidden="true">←</span>
+            Back to {product.category}
+          </a>
 
           <article className="product-detail">
             <div className="product-detail-media">
@@ -97,7 +94,6 @@ export default function ProductPage() {
               <p className="product-detail-desc">{product.description}</p>
               <div className="product-detail-actions">
                 <ProductCartActions productId={product.id} />
-                <a className="btn btn-ghost btn-lg" href={product.categoryUrl}>Back to {product.category}</a>
                 {product.datasheet && (
                   <a className="btn btn-ghost btn-lg" href={product.datasheet} target="_blank" rel="noopener noreferrer">
                     Spec sheet
