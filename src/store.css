@@ -1279,7 +1279,7 @@ footer .col ul a:hover { color: var(--amber); }
   letter-spacing: -0.035em;
   margin: 0 0 10px;
 }
-.product-detail-model, .product-detail-desc, .product-detail-fulfill {
+.product-detail-model, .product-detail-desc {
   color: var(--ink-2, #333);
   line-height: 1.6;
 }

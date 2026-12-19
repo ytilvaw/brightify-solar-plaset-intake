@@ -4,7 +4,6 @@ import SiteHeader from './SiteHeader'
 import SiteFooter from './SiteFooter'
 import WhatsAppFab from './WhatsAppFab'
 import AddToCartButton from './AddToCartButton'
-import { BUSINESS } from '../lib/business'
 import { useCart } from '../lib/cartContext'
 import {
   getProductBySlug,
@@ -96,10 +95,6 @@ export default function ProductPage() {
               {product.model && <p className="product-detail-model">Model / SKU: {product.model}</p>}
               <p className="product-detail-price">{formatPrice(product)}</p>
               <p className="product-detail-desc">{product.description}</p>
-              <p className="product-detail-fulfill">
-                {BUSINESS.fulfillment} Pallet pricing applies on category pages where noted.
-                Pickup at {BUSINESS.addressLine}. Call <a href={`tel:${BUSINESS.phoneTel}`}>{BUSINESS.phoneDisplay}</a>.
-              </p>
               <div className="product-detail-actions">
                 <ProductCartActions productId={product.id} />
                 <a className="btn btn-ghost btn-lg" href={product.categoryUrl}>Back to {product.category}</a>
