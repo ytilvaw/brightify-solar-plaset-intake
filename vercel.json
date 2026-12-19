@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.brightifysolar.com"
+        }
+      ],
+      "destination": "https://brightifysolar.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/price-list",
       "destination": "https://docs.google.com/spreadsheets/d/1w2RzHKHuDrhuK8QeRAiPDaKzRqiFkUVwRhYzMMNgWeI/edit?gid=0#gid=0",
       "permanent": false
@@ -25,27 +36,27 @@
     },
     {
       "source": "/roof",
-      "destination": "/"
+      "destination": "/roof.html"
     },
     {
       "source": "/roof/(.*)",
-      "destination": "/"
+      "destination": "/roof.html"
     },
     {
       "source": "/admin",
-      "destination": "/"
+      "destination": "/_spa.html"
     },
     {
       "source": "/admin/(.*)",
-      "destination": "/"
+      "destination": "/_spa.html"
     },
     {
       "source": "/orders",
-      "destination": "/"
+      "destination": "/_spa.html"
     },
     {
       "source": "/orders/(.*)",
-      "destination": "/"
+      "destination": "/_spa.html"
     },
     {
       "source": "/solar-panels",
@@ -89,19 +100,39 @@
     },
     {
       "source": "/offgrid",
-      "destination": "/"
+      "destination": "/offgrid.html"
     },
     {
       "source": "/offgrid/(.*)",
-      "destination": "/"
+      "destination": "/offgrid.html"
     },
     {
       "source": "/search",
-      "destination": "/"
+      "destination": "/search.html"
     },
     {
       "source": "/search/(.*)",
-      "destination": "/"
+      "destination": "/search.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/trade",
+      "destination": "/trade.html"
+    },
+    {
+      "source": "/installers",
+      "destination": "/installers.html"
+    },
+    {
+      "source": "/products/(.*)",
+      "destination": "/products/$1.html"
     }
   ]
 }

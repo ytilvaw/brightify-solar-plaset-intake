@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import '../store.css';
 import SiteHeader from './SiteHeader';
+import SiteFooter from './SiteFooter';
 
 // ------------------------------------------------------------------
 // Brightify — DIY Kits category page
@@ -37,7 +38,7 @@ const WhatsAppFab = () => (
 
 // ---- product data ----
 
-interface Kit {
+export interface Kit {
   id: string;
   name: string;
   tagline: string;
@@ -58,7 +59,7 @@ interface Kit {
 // EG4 FlexBOSS18 inverter: $3,600
 // RUiXU RX-12K inverter: $3,299
 
-const KITS: Kit[] = [
+export const KITS: Kit[] = [
   {
     id: 'eg4-8kw-hybrid-32kwh',
     name: '8kW Hybrid Solar DIY Kit',
@@ -278,13 +279,15 @@ function KitCard({ k, inQuote, onToggle }: { k: Kit; inQuote: boolean; onToggle:
   return (
     <article className="prod-card">
       <div style={{ position: 'relative' }}>
-        <div style={{ height: '420px', background: '#f5f6f8', borderRadius: '12px 12px 0 0', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-          <img
-            src={k.image}
-            alt={k.name}
-            style={{ maxWidth: '100%', maxHeight: '100%', width: 'auto', height: 'auto', display: 'block' }}
-          />
-        </div>
+        <a href={`/products/${k.id}`} aria-label={k.name}>
+          <div style={{ height: '420px', background: '#f5f6f8', borderRadius: '12px 12px 0 0', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+            <img
+              src={k.image}
+              alt={k.name}
+              style={{ maxWidth: '100%', maxHeight: '100%', width: 'auto', height: 'auto', display: 'block' }}
+            />
+          </div>
+        </a>
         {k.flag && <span className="prod-flag">{k.flag}</span>}
       </div>
       <div className="prod-body">
@@ -298,7 +301,7 @@ function KitCard({ k, inQuote, onToggle }: { k: Kit; inQuote: boolean; onToggle:
             </span>
           )}
         </div>
-        <h3 className="prod-name">{k.name}</h3>
+        <h3 className="prod-name"><a href={`/products/${k.id}`}>{k.name}</a></h3>
         <div style={{ fontFamily: 'var(--mono)', fontSize: '10px', color: 'var(--ink-3)', letterSpacing: '0.04em', marginBottom: '10px' }}>
           {k.tagline}
         </div>
@@ -401,56 +404,6 @@ function Drawer({
   );
 }
 
-// ---- footer ----
-
-function Footer() {
-  return (
-    <footer>
-      <div className="wrap">
-        <div className="col">
-          <div className="brand-foot">
-            <img className="mark" src="/brightify-logo.png" alt="Brightify" />
-            <span className="wm">BRIGHTIFY</span>
-          </div>
-          <p className="foot-tag">Solar gear and permit design for installers and DIY homeowners — from first panel to final inspection.</p>
-          <div className="foot-contact">
-            <div><a href="mailto:info@brightifysolar.com">info@brightifysolar.com</a></div>
-          </div>
-        </div>
-        <div className="col">
-          <h4>Shop</h4>
-          <ul>
-            <li><a href="/solar-panels">Solar Panels</a></li>
-            <li><a href="/inverters">Inverters</a></li>
-            <li><a href="/diy-kits">DIY Kits</a></li>
-            <li><a href="/batteries">Batteries</a></li>
-            <li><a href="/racking">Racking &amp; Mounting</a></li>
-          </ul>
-        </div>
-        <div className="col">
-          <h4>Design</h4>
-          <ul>
-            <li><a href="/design">Permit plansets</a></li>
-            <li><a href="/design">Residential PV</a></li>
-            <li><a href="/design">PV + Battery</a></li>
-          </ul>
-        </div>
-        <div className="col">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="https://wa.me/14084643739">Get a quote</a></li>
-            <li><a href="https://wa.me/14084643739">WhatsApp us</a></li>
-            <li><a href="/design">Design service</a></li>
-          </ul>
-        </div>
-      </div>
-      <div className="wrap foot-bot">
-        <span>© 2026 Brightify Solar, LLC</span>
-        <span>Made in California — Solar from panel to permit</span>
-      </div>
-    </footer>
-  );
-}
 
 // ---- page ----
 
@@ -503,6 +456,17 @@ export default function DIYPage() {
         onQuote={() => setDrawerOpen(true)}
       />
 
+      <section className="cat-head">
+        <div className="wrap">
+          <div className="crumb">
+            <a href="/">Home</a><span className="sep">/</span>
+            <a href="/#explore">Shop</a><span className="sep">/</span>
+            <span className="here">DIY Kits</span>
+          </div>
+          <h1 className="cat-title" style={{ fontFamily: 'var(--hdisplay)' }}>DIY Solar Kits</h1>
+        </div>
+      </section>
+
       <div className="toolbar">
         <div className="wrap">
           <div className="filter-group">
@@ -554,7 +518,7 @@ export default function DIYPage() {
         </div>
       </section>
 
-      <Footer />
+      <SiteFooter />
       <WhatsAppFab />
 
       {quote.length > 0 && (

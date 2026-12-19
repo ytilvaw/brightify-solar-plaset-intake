@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import '../store.css';
 import SiteHeader from './SiteHeader';
+import SiteFooter from './SiteFooter';
 
 // ------------------------------------------------------------------
 // Brightify — Racking & Mounting category page
@@ -37,7 +38,7 @@ const WhatsAppFab = () => (
 
 // ---- product data ----
 
-interface RackingItem {
+export interface RackingItem {
   id: string;
   brand: string;
   partNumber: string;
@@ -54,7 +55,7 @@ interface RackingItem {
   certifications?: string;
 }
 
-const PRODUCTS: RackingItem[] = [
+export const PRODUCTS: RackingItem[] = [
   {
     id: 'snr-ultrafoot-anchor',
     brand: 'SnapNRack',
@@ -222,20 +223,22 @@ function RackingCard({ p, inQuote, onToggle }: { p: RackingItem; inQuote: boolea
   return (
     <article className="prod-card">
       <div style={{ position: 'relative' }}>
-        <div className="prod-media inv-media" style={{ background: '#f8f8f8' }}>
-          <img
-            src={p.image}
-            alt={`${p.brand} ${p.shortName}`}
-            style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '16px' }}
-          />
-        </div>
+        <a href={`/products/${p.id}`} aria-label={`${p.brand} ${p.name}`}>
+          <div className="prod-media inv-media" style={{ background: '#f8f8f8' }}>
+            <img
+              src={p.image}
+              alt={`${p.brand} ${p.shortName}`}
+              style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '16px' }}
+            />
+          </div>
+        </a>
         <span className="prod-brand">{p.brand}</span>
       </div>
       <div className="prod-body">
         <div style={{ fontFamily: 'var(--mono)', fontSize: '10px', letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--ink-3)', marginBottom: '-4px' }}>
           {p.partNumber}
         </div>
-        <h3 className="prod-name">{p.brand.toUpperCase()} {p.name}</h3>
+        <h3 className="prod-name"><a href={`/products/${p.id}`}>{p.brand.toUpperCase()} {p.name}</a></h3>
         <div className="prod-specs">
           {p.tags.filter(t => ['rail','clamp','anchor','hardware','grounding'].includes(t)).slice(0, 2).map(t => (
             <TagPill key={t} tag={t} />
@@ -380,58 +383,6 @@ function Drawer({
   );
 }
 
-// ---- footer ----
-
-function Footer() {
-  return (
-    <footer>
-      <div className="wrap">
-        <div className="col">
-          <div className="brand-foot">
-            <img className="mark" src="/brightify-logo.png" alt="Brightify" />
-            <span className="wm">BRIGHTIFY</span>
-          </div>
-          <p className="foot-tag">Solar gear and permit design for installers and DIY homeowners — from first panel to final inspection.</p>
-          <div className="foot-contact">
-            <div><a href="mailto:info@brightifysolar.com">info@brightifysolar.com</a></div>
-          </div>
-        </div>
-        <div className="col">
-          <h4>Shop</h4>
-          <ul>
-            <li><a href="/solar-panels">Solar Panels</a></li>
-            <li><a href="/inverters">Inverters</a></li>
-            <li><a href="/batteries">Batteries</a></li>
-            <li><a href="/racking">Racking &amp; Mounting</a></li>
-            <li><a href="/#shop-diy">DIY Kits</a></li>
-            <li><a href="/#shop-offgrid">Off-Grid</a></li>
-          </ul>
-        </div>
-        <div className="col">
-          <h4>Design</h4>
-          <ul>
-            <li><a href="/design">Permit plansets</a></li>
-            <li><a href="/design">Residential PV</a></li>
-            <li><a href="/design">PV + Battery</a></li>
-          </ul>
-        </div>
-        <div className="col">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="https://wa.me/14084643739">Get a quote</a></li>
-            <li><a href="/#explore">Shop all</a></li>
-            <li><a href="https://wa.me/14084643739">WhatsApp us</a></li>
-            <li><a href="/design">Design service</a></li>
-          </ul>
-        </div>
-      </div>
-      <div className="wrap foot-bot">
-        <span>© 2026 Brightify Solar, LLC</span>
-        <span>Made in California — Solar from panel to permit</span>
-      </div>
-    </footer>
-  );
-}
 
 const STORE_KEY = 'brightify_rack_quote_v1';
 
@@ -439,17 +390,22 @@ export default function RackingPage() {
   const [type, setType] = useState('all');
   const [sort, setSort] = useState('price-asc');
   const [query, setQuery] = useState('');
-  const [quote, setQuote] = useState<string[]>(() => {
-    try {
-      const stored = localStorage.getItem(STORE_KEY);
-      return stored ? (JSON.parse(stored) as string[]) : [];
-    } catch { return []; }
-  });
+  const [quote, setQuote] = useState<string[]>([]);
+  const [quoteReady, setQuoteReady] = useState(false);
   const [drawer, setDrawer] = useState(false);
 
   useEffect(() => {
+    try {
+      const stored = localStorage.getItem(STORE_KEY);
+      if (stored) setQuote(JSON.parse(stored) as string[]);
+    } catch { /* noop */ }
+    setQuoteReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!quoteReady) return;
     try { localStorage.setItem(STORE_KEY, JSON.stringify(quote)); } catch { /* noop */ }
-  }, [quote]);
+  }, [quote, quoteReady]);
 
   const toggle = (id: string) => setQuote(q => q.includes(id) ? q.filter(x => x !== id) : [...q, id]);
   const remove = (id: string) => setQuote(q => q.filter(x => x !== id));
@@ -542,7 +498,7 @@ export default function RackingPage() {
         </div>
       </section>
 
-      <Footer />
+      <SiteFooter />
       <WhatsAppFab />
 
       <div className={`quote-bar${quote.length ? ' show' : ''}`}>

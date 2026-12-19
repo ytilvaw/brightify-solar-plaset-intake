@@ -1223,11 +1223,25 @@ function Footer() {
               <a href="/">Home</a>
             </li>
             <li>
+              <a href="/about">About</a>
+            </li>
+            <li>
+              <a href="/contact">Contact</a>
+            </li>
+            <li>
               <a href="https://wa.me/14084643739">WhatsApp us</a>
             </li>
             <li>
               <a href="mailto:info@brightifysolar.com">Email us</a>
             </li>
+            <li>Brightify Solar</li>
+            <li>1122 Traughber St, Milpitas, CA 95035</li>
+            <li>
+              <a href="tel:+14084643739">(408) 464-3739</a>
+            </li>
+            <li>Mon–Sun 9:00 AM – 6:00 PM</li>
+            <li>Local pickup in Milpitas / Newark (Bay Area)</li>
+            <li>Nationwide pallet shipping</li>
           </ul>
         </div>
       </div>
