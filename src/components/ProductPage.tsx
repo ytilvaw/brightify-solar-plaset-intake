@@ -81,6 +81,13 @@ export default function ProductPage() {
             <span className="product-back-arrow" aria-hidden="true">←</span>
             Back to {product.category}
           </a>
+          <div className="crumb product-crumb">
+            <a href="/">Home</a>
+            <span className="sep">/</span>
+            <a href={product.categoryUrl}>{product.category}</a>
+            <span className="sep">/</span>
+            <span className="here">{product.brand} {product.name}</span>
+          </div>
 
           <article className="product-detail">
             <div className="product-detail-media">

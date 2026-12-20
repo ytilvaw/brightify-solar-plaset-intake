@@ -7,6 +7,7 @@ import './store.css'
 import {
   getPrerenderPaths,
   getSeoForPath,
+  getSitemapLastmod,
   getSitemapPaths,
   renderSeoTags,
 } from './lib/seo'
@@ -23,4 +24,4 @@ export function render(url: string): string {
   )
 }
 
-export { getPrerenderPaths, getSeoForPath, getSitemapPaths, renderSeoTags }
+export { getPrerenderPaths, getSeoForPath, getSitemapLastmod, getSitemapPaths, renderSeoTags }

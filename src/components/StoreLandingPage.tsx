@@ -402,10 +402,11 @@ export default function StoreLandingPage() {
       <section className="home-hero">
         <div className="wrap">
           <p className="info-kicker">Milpitas, CA · Bay Area pickup</p>
-          <h1>Solar panels, inverters, batteries and DIY kits</h1>
+          <h1>Solar Panels &amp; Solar Equipment Supply in the Bay Area</h1>
           <p>
             Brightify Solar supplies equipment for installers and DIY homeowners, with local pickup
-            in Milpitas and Newark and nationwide pallet shipping. Permit plansets are available for all 50 states.
+            in Milpitas and Newark and nationwide pallet shipping. Permit plansets are available for all 50 states.{' '}
+            See <a href="/bay-area-solar-panels">Bay Area solar panels and local pickup</a>.
           </p>
         </div>
       </section>

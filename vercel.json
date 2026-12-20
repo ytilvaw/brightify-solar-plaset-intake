@@ -10,11 +10,17 @@
       ],
       "destination": "https://brightifysolar.com/:path*",
       "permanent": true
-    },
+    }
+  ],
+  "headers": [
     {
-      "source": "/price-list",
-      "destination": "https://docs.google.com/spreadsheets/d/1w2RzHKHuDrhuK8QeRAiPDaKzRqiFkUVwRhYzMMNgWeI/edit?gid=0#gid=0",
-      "permanent": false
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -129,6 +135,18 @@
     {
       "source": "/installers",
       "destination": "/installers.html"
+    },
+    {
+      "source": "/price-list",
+      "destination": "/price-list.html"
+    },
+    {
+      "source": "/bay-area-solar-panels",
+      "destination": "/bay-area-solar-panels.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq.html"
     },
     {
       "source": "/cart",

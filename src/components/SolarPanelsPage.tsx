@@ -3,6 +3,7 @@ import '../store.css';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import AddToCartButton from './AddToCartButton';
+import CategoryIntro from './CategoryIntro';
 
 // ------------------------------------------------------------------
 // Brightify — Solar Panels category page
@@ -646,7 +647,15 @@ export default function SolarPanelsPage() {
             <a href="/#explore">Shop</a><span className="sep">/</span>
             <span className="here">Solar Panels</span>
           </div>
-          <h1 className="cat-title">Solar Panels</h1>
+          <h1 className="cat-title">Solar Panels for Sale in the Bay Area</h1>
+          <CategoryIntro>
+            Brightify Solar sells 400–610 W solar panels from Sunplus, Risen Energy, HT-SAAE, Huasun, Trina Solar, Znshine Solar, JA Solar, Jinko Solar, Canadian Solar and Qcells. Pickup is available in Milpitas and Newark in the Bay Area, with nationwide pallet shipping. Retail orders have no minimum quantity, and panel prices are tiered by quantity: 20 or more, 10 to 19, and fewer than 10. See Bay Area pickup details and the retail price list for current prices.
+          </CategoryIntro>
+          <p className="cat-sub">
+            <a href="/bay-area-solar-panels">Bay Area solar panels and local pickup</a>
+            {' · '}
+            <a href="/price-list">Retail price list</a>
+          </p>
         </div>
       </section>
 
@@ -680,7 +689,7 @@ export default function SolarPanelsPage() {
           border: '1px solid rgba(224,106,44,0.22)', borderRadius: '8px',
           padding: '8px 14px', margin: 0,
         }}>
-          ⓘ Prices shown are for <strong>pallet quantity</strong>. Orders below pallet quantity will be priced slightly higher — <a href="https://wa.me/14084643739" style={{ color: 'var(--ink-2)', textDecoration: 'underline' }}>contact us</a> for a quote.
+          Retail orders have no minimum quantity. Panel prices are tiered by quantity: 20 or more, 10 to 19, and fewer than 10. See our <a href="/price-list" style={{ color: 'var(--ink-2)', textDecoration: 'underline' }}>price list</a> for current prices.
         </p>
       </div>
 

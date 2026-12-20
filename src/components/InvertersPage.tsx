@@ -3,6 +3,7 @@ import '../store.css';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import AddToCartButton from './AddToCartButton';
+import CategoryIntro from './CategoryIntro';
 
 // ------------------------------------------------------------------
 // Brightify — Inverters category page
@@ -681,6 +682,9 @@ export default function InvertersPage() {
             <span className="here">Inverters</span>
           </div>
           <h1 className="cat-title">Inverters</h1>
+          <CategoryIntro>
+            Brightify Solar sells string, micro and hybrid solar inverters from EG4, RUiXU, Growatt, SolarEdge, Enphase and EcoFlow for grid-tie and off-grid systems. Pickup is available in Milpitas and Newark in the Bay Area, with nationwide pallet shipping. Retail orders have no minimum quantity, and listed inverter prices follow the current retail catalog and price list.
+          </CategoryIntro>
         </div>
       </section>
 

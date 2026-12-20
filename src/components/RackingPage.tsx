@@ -3,6 +3,7 @@ import '../store.css';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import AddToCartButton from './AddToCartButton';
+import CategoryIntro from './CategoryIntro';
 
 // ------------------------------------------------------------------
 // Brightify — Racking & Mounting category page
@@ -316,6 +317,9 @@ export default function RackingPage() {
             <span className="here">Racking &amp; Mounting</span>
           </div>
           <h1 className="cat-title">Racking &amp; Mounting</h1>
+          <CategoryIntro>
+            Brightify Solar sells SnapNRack rails, clamps, anchors and roof attachments for rooftop solar. Pickup is available in Milpitas and Newark in the Bay Area, with nationwide pallet shipping. Retail orders have no minimum quantity, and listed racking prices follow the current retail catalog and price list.
+          </CategoryIntro>
         </div>
       </section>
 
