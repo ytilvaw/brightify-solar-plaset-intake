@@ -93,12 +93,12 @@ export default function ProductPage() {
               <p className="product-detail-price">{formatPrice(product)}</p>
               <p className="product-detail-desc">{product.description}</p>
               <div className="product-detail-actions">
-                <ProductCartActions productId={product.id} />
                 {product.datasheet && (
                   <a className="btn btn-ghost btn-lg" href={product.datasheet} target="_blank" rel="noopener noreferrer">
                     Spec sheet
                   </a>
                 )}
+                <ProductCartActions productId={product.id} />
               </div>
             </div>
           </article>

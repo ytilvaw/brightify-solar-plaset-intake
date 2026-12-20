@@ -1313,7 +1313,14 @@ footer .col ul a:hover { color: var(--amber); }
   line-height: 1.6;
 }
 .product-detail-price { font-family: var(--sans); font-size: 1.4rem; font-weight: 700; margin: 12px 0; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
-.product-detail-actions, .info-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.info-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.product-detail-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+}
 .product-specs-block, .product-related { margin-top: 40px; }
 .product-specs-grid {
   display: grid;
