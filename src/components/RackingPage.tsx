@@ -210,11 +210,11 @@ function RackingCard({ p }: { p: RackingItem }) {
     <article className="prod-card">
       <div style={{ position: 'relative' }}>
         <a href={`/products/${p.id}`} aria-label={`${p.brand} ${p.name}`}>
-          <div className="prod-media inv-media" style={{ background: '#f8f8f8' }}>
+          <div className="prod-media inv-media">
             <img
               src={p.image}
               alt={`${p.brand} ${p.shortName}`}
-              style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '16px' }}
+              style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '12px' }}
             />
           </div>
         </a>
