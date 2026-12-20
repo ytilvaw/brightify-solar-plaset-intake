@@ -1,4 +1,4 @@
-import { BUSINESS } from '../lib/business'
+import { BUSINESS, ENERGY_SITE_URL, INSTAGRAM_URL } from '../lib/business'
 
 export default function SiteFooter() {
   return (
@@ -24,7 +24,14 @@ export default function SiteFooter() {
             <div>
               <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
             </div>
+            <div>
+              <a href={INSTAGRAM_URL}>Instagram</a>
+            </div>
           </address>
+          <p className="foot-crosslink">
+            Need solar installed?{' '}
+            <a href={ENERGY_SITE_URL}>Visit Brightify Solar Energy →</a>
+          </p>
         </div>
         <div className="col">
           <h4>Shop</h4>
@@ -35,6 +42,8 @@ export default function SiteFooter() {
             <li><a href="/inverters">Inverters</a></li>
             <li><a href="/racking">Racking &amp; Mounting</a></li>
             <li><a href="/offgrid">Off-Grid</a></li>
+            <li><a href="/price-list">Retail price list</a></li>
+            <li><a href="/bay-area-solar-panels">Bay Area solar panels</a></li>
           </ul>
         </div>
         <div className="col">
@@ -52,8 +61,9 @@ export default function SiteFooter() {
           <ul>
             <li><a href="/about">About</a></li>
             <li><a href="/contact">Contact</a></li>
+            <li><a href="/faq">FAQ</a></li>
             <li><a href="/trade">Trade &amp; wholesale</a></li>
-            <li><a href="/installers">Installers</a></li>
+            <li><a href="/installers">Contractor pricing</a></li>
             <li><a href="https://wa.me/14084643739">WhatsApp us</a></li>
             <li><a href="/design">Design service</a></li>
           </ul>

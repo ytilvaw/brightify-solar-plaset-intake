@@ -3,6 +3,8 @@ import '../store.css';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import AddToCartButton from './AddToCartButton';
+import CategoryIntro from './CategoryIntro';
+import InstallCrossLink from './InstallCrossLink';
 
 // ------------------------------------------------------------------
 // Brightify — DIY Kits category page
@@ -350,7 +352,10 @@ export default function DIYPage() {
             <a href="/#explore">Shop</a><span className="sep">/</span>
             <span className="here">DIY Kits</span>
           </div>
-          <h1 className="cat-title">DIY Solar Kits</h1>
+          <h1 className="cat-title">DIY Solar Kits with Panels, Inverters &amp; Batteries</h1>
+          <CategoryIntro>
+            Brightify Solar sells pre-matched DIY solar kits with panels, hybrid inverters and battery storage from EG4, RUiXU and EcoFlow, including Enphase and Tesla kits. Pickup is available in Milpitas and Newark in the Bay Area, with nationwide pallet shipping. Retail orders have no minimum quantity, and kit prices are listed on this page and the retail price list.
+          </CategoryIntro>
         </div>
       </section>
 
@@ -404,6 +409,10 @@ export default function DIYPage() {
           </div>
         </div>
       </section>
+
+      <div className="wrap" style={{ paddingBottom: '48px' }}>
+        <InstallCrossLink />
+      </div>
 
       <SiteFooter />
       <WhatsAppFab />

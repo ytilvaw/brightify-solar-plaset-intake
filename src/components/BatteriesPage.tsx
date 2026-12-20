@@ -3,6 +3,7 @@ import '../store.css';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import AddToCartButton from './AddToCartButton';
+import CategoryIntro from './CategoryIntro';
 
 // ------------------------------------------------------------------
 // Brightify — Batteries category page
@@ -524,7 +525,10 @@ export default function BatteriesPage() {
             <a href="/#explore">Shop</a><span className="sep">/</span>
             <span className="here">Batteries</span>
           </div>
-          <h1 className="cat-title">Batteries</h1>
+          <h1 className="cat-title">Solar Batteries &amp; Home Energy Storage</h1>
+          <CategoryIntro>
+            Brightify Solar sells solar batteries and home energy storage from RUiXU, EG4, LG, Tesla, Dawnice, Enphase and EcoFlow, including LiFePO4 and NMC options. Pickup is available in Milpitas and Newark in the Bay Area, with nationwide pallet shipping. Retail orders have no minimum quantity, and listed prices follow the current retail catalog. See the retail price list for current battery prices.
+          </CategoryIntro>
         </div>
       </section>
 

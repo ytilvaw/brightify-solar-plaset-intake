@@ -11,7 +11,7 @@ export default function AboutPage() {
       <main className="info-page">
         <div className="wrap">
           <p className="info-kicker">About</p>
-          <h1>Brightify Solar supplies equipment and permit design</h1>
+          <h1>About Brightify Solar, a Bay Area Solar Equipment Supplier</h1>
           <p className="info-lead">
             Brightify Solar is a Bay Area solar supplier based at {BUSINESS.addressLine}. The company
             sells panels, inverters, batteries, racking and DIY kits, and produces AHJ-ready permit

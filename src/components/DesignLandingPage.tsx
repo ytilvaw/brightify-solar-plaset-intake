@@ -4,6 +4,7 @@ import SiteHeader from './SiteHeader'
 import SiteFooter from './SiteFooter'
 import WhatsAppFabShared from './WhatsAppFab'
 import { ADDONS, TIERS, formatPrice, type AddonId, type TierId } from '../lib/checkout'
+import { DESIGN_FAQS } from '../lib/faq'
 
 // ── shared ────────────────────────────────────────────────────────────────
 
@@ -54,9 +55,7 @@ function Hero() {
             <span>AHJ-compliant plansets · all 50 states</span>
           </div>
           <h1 className="hero-title">
-            Plansets that <em>pass</em>
-            <br />
-            the first time.
+            Solar Permit Plansets That Pass the First Time
           </h1>
           <p className="hero-sub">
             Stamp-ready solar permit designs delivered in 24 hours — built by installers who've
@@ -200,7 +199,7 @@ const TRUST_CELLS = [
   { big: '98.3%', sub: '', lbl: 'First-pass AHJ approval rate across 50 states.', grad: true },
   { big: '24', sub: 'hr', lbl: 'Standard turnaround on residential plansets.' },
   { big: '3,200', sub: '+', lbl: 'Plansets shipped to installers since 2021.' },
-  { big: '$249', sub: '', lbl: 'Starts here. Pay per planset or buy a pack.' },
+  { big: '$299', sub: '', lbl: 'Starts here. Pay per planset or buy a pack.' },
 ]
 
 function Trust() {
@@ -1002,67 +1001,11 @@ function Testimonials() {
 
 type FaqItem = { q: string; a: string | React.ReactNode; featured?: boolean }
 
-const FAQS: FaqItem[] = [
-  {
-    q: "What's actually in a Brightify planset?",
-    a: (
-      <div>
-        <p style={{ marginBottom: 8 }}>Plan sets include:</p>
-        <ol style={{ paddingLeft: 20, lineHeight: '1.8', listStyleType: 'decimal' }}>
-          <li>Site plan showing equipment, property lines, and fire setbacks</li>
-          <li>System layout with attachment pattern</li>
-          <li>Structural details for roof or ground mount systems</li>
-          <li>Wire diagrams, 1 or 3-line diagram, wire &amp; conduit sizing</li>
-          <li>System labeling and placards</li>
-          <li>Spec sheets for all major equipment</li>
-          <li>Certification documentation</li>
-          <li>Bill of Materials – includes detailed BOM for PV module, racking system, inverter, rapid shutdown, and roof attachments. Contact us for more information.</li>
-        </ol>
-      </div>
-    ),
-  },
-  {
-    q: 'How fast can I get my planset?',
-    a: '90% of our residential projects are completed within 24 hours of intake confirmation. Battery and commercial projects run 2–5 business days depending on scope. Same-day expedites are available for $99 extra when you need them.',
-  },
-  {
-    q: 'What happens if my AHJ red-lines the design?',
-    a: "Revisions are always free. We'll keep iterating with your AHJ's reviewer until the set is approved — that's the whole point. Our designers handle the back-and-forth so you can stay on the install.",
-  },
-  {
-    q: 'I have made the payment. What next?',
-    a: "Thanks for choosing Brightify! One of our designers will reach out to you shortly to collect the details we need for your system. Keep an eye on your inbox — we typically follow up within a few hours.",
-  },
-  {
-    q: 'Do you offer structural letter?',
-    a: "At this moment, we are only offering solar planset drafting services. We don't offer structural letter. You should hire a licensed structural engineer when required by the AHJ. If desired, we can provide a referral for qualified electrical or structural PE firms that serves all 50 states.",
-  },
-  {
-    q: 'Do you offer PE stamps?',
-    a: 'At this moment, we are only offering solar planset drafting services. We don\'t offer PE stamps. You should hire a licensed structural or electrical engineer when required by the AHJ. The licensed PE will provide load calculations and stamp the final plans. If desired, we can provide a referral for qualified electrical or structural PE firms that serves all 50 states.',
-  },
-  {
-    q: 'Do you support battery storage and EV chargers?',
-    a: 'Yep. We design Tesla Powerwall, Enphase IQ Battery, Franklin Home Power, FranklinWH and most major ESS platforms — plus standalone EV charger circuits. Pricing starts at $399 for PV + ESS.',
-  },
-  {
-    q: "I'm a DIY homeowner — can I use Brightify?",
-    a: "Absolutely. About a third of our customers are DIY homeowners or owner-builders. We'll review your equipment list, site survey photos, and AHJ requirements, then ship a permit-ready set. No installer license required to purchase.",
-  },
-  {
-    q: 'How do credits work in the 5-pack and 10-pack?',
-    a: "Packs are pre-paid credits that never expire. Use one whenever you have a project — they apply to any residential PV planset in our standard scope. Need a battery added? Just pay the upgrade differential.",
-  },
-  {
-    q: 'What information do you need to start?',
-    a: "Address, utility, main panel specs, module + inverter + battery selection, and clear site survey photos. If you're missing pieces we'll guide you through it.",
-  },
-  {
-    q: "What's your refund policy?",
-    featured: true,
-    a: "Every plan set is custom engineered for your specific project. Our designers put real craft and hours of meticulous work into your set, so once your plan set has been prepared, it's non-refundable. However, we promise to stay reachable throughout and provide free revisions for as long as it takes to get you approved. You're never on your own, your plan set always crosses the finish line.",
-  },
-]
+const FAQS: FaqItem[] = DESIGN_FAQS.map((item, index) => ({
+  q: item.question,
+  a: item.answer,
+  featured: index === DESIGN_FAQS.length - 1,
+}))
 
 function FAQ() {
   const [open, setOpen] = useState(0)

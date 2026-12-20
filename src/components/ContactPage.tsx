@@ -2,6 +2,7 @@ import '../store.css'
 import SiteHeader from './SiteHeader'
 import SiteFooter from './SiteFooter'
 import WhatsAppFab from './WhatsAppFab'
+import InstallCrossLink from './InstallCrossLink'
 import { BUSINESS } from '../lib/business'
 
 export default function ContactPage() {
@@ -11,10 +12,12 @@ export default function ContactPage() {
       <main className="info-page">
         <div className="wrap">
           <p className="info-kicker">Contact</p>
-          <h1>Visit, call or message Brightify Solar</h1>
+          <h1>Contact Brightify Solar for Bay Area Solar Equipment Pickup</h1>
           <p className="info-lead">
             Brightify Solar supplies solar equipment and permit plansets from Milpitas, California.
-            Use the details below for quotes, pickup scheduling and order questions.
+            Use the details below for quotes, pickup scheduling and order questions. See{' '}
+            <a href="/bay-area-solar-panels">Bay Area solar panels and local pickup</a> for buying
+            and pickup information.
           </p>
 
           <section className="info-nap-card">
@@ -46,7 +49,8 @@ export default function ContactPage() {
               <h2>Pallet shipping</h2>
               <p>
                 Nationwide pallet shipping is available for panels, batteries, inverters, racking and
-                DIY kits. Pallet quantity pricing is shown on category pages where it applies.
+                DIY kits. Retail orders have no minimum quantity, and panel prices are tiered by
+                quantity.
               </p>
             </article>
             <article>
@@ -63,6 +67,7 @@ export default function ContactPage() {
             <a className="btn btn-ghost btn-lg" href="https://wa.me/14084643739">WhatsApp</a>
             <a className="btn btn-ghost btn-lg" href="/solar-panels">Browse catalog</a>
           </div>
+          <InstallCrossLink />
         </div>
       </main>
       <SiteFooter />

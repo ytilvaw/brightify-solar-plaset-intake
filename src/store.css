@@ -252,6 +252,13 @@ footer .col ul a:hover { color: var(--amber); }
   text-transform: uppercase;
   color: rgba(246, 246, 244, 0.4);
 }
+.foot-crosslink {
+  margin: 18px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.foot-crosslink a { color: var(--paper); text-decoration: underline; }
+.foot-crosslink a:hover { color: var(--amber); }
 
 /* ------------------------------------------------------------------
    SITE HEADER (two rows + category bar)
@@ -1227,7 +1234,7 @@ footer .col ul a:hover { color: var(--amber); }
   line-height: 1.1;
   letter-spacing: -0.035em;
   margin: 8px 0 12px;
-  max-width: 18ch;
+  max-width: 22ch;
 }
 .home-hero p { max-width: 680px; line-height: 1.6; color: var(--ink-2); }
 
@@ -1762,3 +1769,46 @@ footer .col ul a:hover { color: var(--amber); }
   .cart-line .q-price { margin-left: auto; }
   .cart-checkout { margin-bottom: 24px; }
 }
+
+.seo-hub-section { margin: 32px 0; max-width: 760px; }
+.seo-hub-section h2 {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+}
+.seo-hub-section p, .seo-hub-list { color: var(--ink-2); line-height: 1.65; }
+.seo-hub-list { padding-left: 1.2rem; }
+.seo-hub a:not(.btn), .faq-plain-item a, .price-list-page a:not(.btn), .install-crosslink a:not(.btn) { color: inherit; text-decoration: underline; }
+.seo-hub .btn, .price-list-page .btn, .install-crosslink .btn { text-decoration: none; }
+.seo-hub .btn-grad, .price-list-page .btn-grad { color: #fff; }
+.install-crosslink {
+  margin: 32px 0 8px;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  max-width: 760px;
+}
+.install-crosslink h2 { margin: 0 0 10px; font-size: 1.2rem; }
+.install-crosslink p { margin: 0; color: var(--ink-2); line-height: 1.65; }
+.faq-plain-list { display: grid; gap: 16px; margin: 28px 0; }
+.faq-plain-item {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 20px 22px;
+}
+.faq-plain-item h2 { margin: 0 0 8px; font-size: 1.05rem; }
+.faq-plain-item p { margin: 0; color: var(--ink-2); line-height: 1.65; }
+.price-list-note { max-width: 760px; color: var(--ink-2); }
+.price-list-section { margin: 36px 0; }
+.price-list-section h2 { margin: 0 0 12px; font-size: 1.25rem; }
+.price-table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--rule); border-radius: 12px; }
+.price-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.price-table th, .price-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.price-table th { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.price-table td:last-child, .price-table th:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.product-crumb { margin: 0 0 20px; }
+.info-page .crumb { margin-bottom: 16px; }

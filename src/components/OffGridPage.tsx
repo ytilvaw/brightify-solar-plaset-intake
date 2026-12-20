@@ -3,6 +3,7 @@ import '../store.css';
 import SiteHeader from './SiteHeader';
 import SiteFooter from './SiteFooter';
 import AddToCartButton from './AddToCartButton';
+import CategoryIntro from './CategoryIntro';
 
 // ------------------------------------------------------------------
 // Brightify — Off-Grid category page
@@ -314,6 +315,9 @@ export default function OffGridPage() {
             <span className="here">Off-Grid</span>
           </div>
           <h1 className="cat-title">Off-Grid &amp; Whole-Home Backup</h1>
+          <CategoryIntro>
+            Brightify Solar sells off-grid and whole-home backup systems, including EcoFlow DELTA Pro Ultra and DELTA Pro Ultra X bundles. Pickup is available in Milpitas and Newark in the Bay Area, with nationwide pallet shipping. Retail orders have no minimum quantity, and listed prices follow the current retail catalog and price list.
+          </CategoryIntro>
         </div>
       </section>
 

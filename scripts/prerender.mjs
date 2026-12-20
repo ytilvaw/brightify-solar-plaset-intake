@@ -53,17 +53,18 @@ function routeOutputs(route) {
   ]
 }
 
-function sitemapXml(paths) {
+function sitemapXml(paths, lastmodFor) {
   const urls = paths
     .map((route) => {
       const loc = route === '/' ? `${SITE_URL}/` : `${SITE_URL}${route}`
-      return `  <url><loc>${loc}</loc></url>`
+      const lastmod = lastmodFor(route)
+      return `  <url><loc>${loc}</loc><lastmod>${lastmod}</lastmod></url>`
     })
     .join('\n')
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
 }
 
-const { render, getPrerenderPaths, getSeoForPath, getSitemapPaths, renderSeoTags } = await import(
+const { render, getPrerenderPaths, getSeoForPath, getSitemapLastmod, getSitemapPaths, renderSeoTags } = await import(
   pathToFileURL(serverEntry).href
 )
 
@@ -85,8 +86,9 @@ for (const route of routes) {
 const notFoundHtml = applySeo(template, renderSeoTags(getSeoForPath('/this-page-does-not-exist')), render('/this-page-does-not-exist'))
 writeHtml(path.join(distDir, '404.html'), notFoundHtml)
 
-fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml(getSitemapPaths()))
+fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml(getSitemapPaths(), getSitemapLastmod))
 fs.copyFileSync(path.join(root, 'public', 'robots.txt'), path.join(distDir, 'robots.txt'))
+fs.copyFileSync(path.join(root, 'public', 'llms.txt'), path.join(distDir, 'llms.txt'))
 
 try {
   fs.rmSync(path.join(distDir, 'server'), { recursive: true, force: true })

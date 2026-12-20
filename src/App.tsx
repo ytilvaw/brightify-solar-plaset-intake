@@ -20,6 +20,9 @@ import ContactPage from './components/ContactPage'
 import AboutPage from './components/AboutPage'
 import TradePage from './components/TradePage'
 import InstallersPage from './components/InstallersPage'
+import PriceListPage from './components/PriceListPage'
+import BayAreaSolarPanelsPage from './components/BayAreaSolarPanelsPage'
+import FaqPage from './components/FaqPage'
 import NotFoundPage from './components/NotFoundPage'
 import SeoHead from './components/SeoHead'
 import SiteHeader from './components/SiteHeader'
@@ -70,6 +73,9 @@ function RouteView() {
   if (pathname === '/about') return <AboutPage />
   if (pathname === '/trade') return <TradePage />
   if (pathname === '/installers') return <InstallersPage />
+  if (pathname === '/price-list') return <PriceListPage />
+  if (pathname === '/bay-area-solar-panels') return <BayAreaSolarPanelsPage />
+  if (pathname === '/faq') return <FaqPage />
   if (pathname === '/') return <StoreLandingPage />
   return <NotFoundPage />
 }
