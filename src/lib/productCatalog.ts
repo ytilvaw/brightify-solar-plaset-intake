@@ -73,7 +73,7 @@ function panelProduct(p: Panel): CatalogProduct {
 }
 
 function batteryProduct(p: Battery): CatalogProduct {
-  const priceText = p.price == null ? 'Contact us for current pricing.' : `Listed at $${p.price.toLocaleString()}.`
+  const priceText = p.price == null ? 'Contact us for current pricing.' : ''
   return {
     id: p.id,
     slug: p.id,
@@ -106,7 +106,7 @@ function batteryProduct(p: Battery): CatalogProduct {
 }
 
 function inverterProduct(p: Inverter): CatalogProduct {
-  const priceText = p.price == null ? 'Contact us for current pricing.' : `Listed at $${p.price.toLocaleString()}.`
+  const priceText = p.price == null ? 'Contact us for current pricing.' : ''
   const typeLabel = p.type === 'offgrid' ? 'off-grid' : p.type === 'hybrid' ? 'hybrid' : 'microinverter'
   return {
     id: p.id,
@@ -155,7 +155,7 @@ function rackingProduct(p: RackingItem): CatalogProduct {
     image: p.image,
     category: 'Racking',
     categoryUrl: '/racking',
-    description: `${p.brand} ${p.name} (${p.partNumber}): ${p.description} Material: ${p.material}. Compatibility: ${p.compatibility}.${p.certifications ? ` Certifications: ${p.certifications}.` : ''} Listed at $${p.price.toFixed(2)} ${p.unit}.`,
+    description: `${p.brand} ${p.name} (${p.partNumber}): ${p.description} Material: ${p.material}. Compatibility: ${p.compatibility}.${p.certifications ? ` Certifications: ${p.certifications}.` : ''}`,
     specs: [
       { label: 'Brand', value: p.brand },
       { label: 'Part number', value: p.partNumber },
@@ -190,7 +190,7 @@ function kitProduct(k: Kit): CatalogProduct {
     image: k.image,
     category: 'DIY Kits',
     categoryUrl: '/diy-kits',
-    description: `${k.name}: ${k.tagline}. Includes ${k.components.join('; ')}. ${k.solarKw} kW solar and ${k.batteryKwh} kWh battery. Listed at $${k.price.toLocaleString()}.`,
+    description: `${k.name}: ${k.tagline}. Includes ${k.components.join('; ')}. ${k.solarKw} kW solar and ${k.batteryKwh} kWh battery.`,
     specs: [
       { label: 'Brand', value: brand },
       { label: 'Solar', value: `${k.solarKw} kW` },
@@ -216,7 +216,7 @@ function offgridProduct(p: OffGridProduct): CatalogProduct {
     image: p.image,
     category: 'Off-Grid',
     categoryUrl: '/offgrid',
-    description: `${p.brand} ${p.name}: ${p.tagline}. Includes ${p.components.join('; ')}. ${p.outputKw} kW output and ${p.capacityKwh} kWh capacity. Listed at $${p.price.toLocaleString()}.`,
+    description: `${p.brand} ${p.name}: ${p.tagline}. Includes ${p.components.join('; ')}. ${p.outputKw} kW output and ${p.capacityKwh} kWh capacity.`,
     specs: [
       { label: 'Brand', value: p.brand },
       { label: 'Output', value: `${p.outputKw} kW` },
@@ -251,7 +251,7 @@ function featuredKitProduct(k: (typeof FEATURED_KITS)[number]): CatalogProduct {
     image: k.image,
     category: 'DIY Kits',
     categoryUrl: '/diy-kits',
-    description: `${k.name} from Brightify Solar. ${k.specs.join(' · ')}. Listed at $${k.price.toLocaleString()}.`,
+    description: `${k.name} from Brightify Solar. ${k.specs.join(' · ')}.`,
     specs: [
       { label: 'Brand', value: brand },
       ...k.specs.map((s, i) => ({ label: `Spec ${i + 1}`, value: s })),
