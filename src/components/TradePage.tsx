@@ -30,7 +30,6 @@ export default function TradePage() {
               <h2>Pickup and freight</h2>
               <p>
                 {BUSINESS.pickup}. {BUSINESS.shipping}. Warehouse address: {BUSINESS.addressLine}.
-                Free delivery to areas near Milpitas with the purchase of 15 or more panels.
               </p>
             </article>
             <article>
