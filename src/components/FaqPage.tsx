@@ -9,8 +9,8 @@ function FaqAnswer({ question, answer }: { question: string; answer: string }) {
   if (question === 'Can I buy single solar panels, or do I have to buy a full pallet?') {
     return (
       <p>
-        Yes, you can buy single solar panels. Our retail price list has no minimum quantity, and
-        panel prices are tiered by quantity: 20 or more, 10 to 19, and fewer than 10 panels. See{' '}
+        No. Retail panel orders have a minimum of 10 panels, and wholesale orders have a minimum
+        of one pallet. Panel prices are tiered by quantity: 20 or more, and 10 to 19 panels. See{' '}
         <a href="/price-list">brightifysolar.com/price-list</a> for current retail prices.
       </p>
     )

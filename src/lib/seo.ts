@@ -200,7 +200,7 @@ export const STATIC_SEO: Record<string, PageSeo> = {
   '/price-list': withCrumbs(
     '/price-list',
     'Retail Solar Price List | Brightify Solar',
-    'Retail solar panel, inverter, battery and racking prices from Brightify Solar. No minimum quantity. Pickup from Milpitas / Newark.',
+    'Retail solar panel, inverter, battery and racking prices from Brightify Solar. Retail panel orders have a minimum of 10 panels. Pickup from Milpitas / Newark.',
     [
       { name: 'Home', path: '/' },
       { name: 'Retail Price List', path: '/price-list' },
@@ -218,7 +218,7 @@ export const STATIC_SEO: Record<string, PageSeo> = {
   '/faq': withCrumbs(
     '/faq',
     'Solar Panel Supply FAQ – Bay Area Pickup | Brightify Solar',
-    'Answers about buying solar panels from Brightify Solar: single panels vs. quantity tiers, Bay Area pickup in Milpitas, shipping, plansets and installation.',
+    'Answers about buying solar panels from Brightify Solar: minimum quantities and quantity tiers, Bay Area pickup in Milpitas, shipping, plansets and installation.',
     [
       { name: 'Home', path: '/' },
       { name: 'FAQ', path: '/faq' },
