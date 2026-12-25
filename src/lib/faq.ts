@@ -27,7 +27,7 @@ export const SITE_FAQS: FaqEntry[] = [
   {
     question: 'Do you ship solar panels and equipment?',
     answer:
-      "Yes. We offer free delivery to areas near Milpitas with the purchase of 15 or more panels, plus nationwide pallet shipping. Estimated pallet shipping is $300 per pallet within California, $450 to Texas, $550 to the East Coast and $600 to Florida. We'll confirm pricing, shipping and availability when you request a quote.",
+      "Yes. We offer nationwide pallet shipping. Estimated pallet shipping is $300 per pallet within California, $450 to Texas, $550 to the East Coast and $600 to Florida. We'll confirm pricing, shipping and availability when you request a quote.",
   },
   {
     question: 'Which solar panel brands does Brightify Solar carry?',

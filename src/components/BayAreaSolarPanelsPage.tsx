@@ -64,8 +64,7 @@ export default function BayAreaSolarPanelsPage() {
           <section className="seo-hub-section">
             <h2>Do you ship solar panels?</h2>
             <p>
-              Yes. Free delivery is available to areas near Milpitas with the purchase of 15 or more
-              panels, and nationwide pallet shipping is available for panels, batteries, inverters,
+              Yes. Nationwide pallet shipping is available for panels, batteries, inverters,
               racking and DIY kits. Estimated pallet shipping is $300 per pallet within California,
               $450 to Texas, $550 to the East Coast and $600 to Florida.
             </p>
@@ -87,8 +86,7 @@ export default function BayAreaSolarPanelsPage() {
               From our Milpitas location, Brightify Solar supplies solar panels and equipment to
               buyers across the Bay Area, including Milpitas, San Jose, Santa Clara, Sunnyvale,
               Fremont, Newark, Cupertino, Mountain View, Palo Alto, Oakland, Hayward, Livermore,
-              Pleasanton and Walnut Creek. (Free delivery applies to areas near Milpitas with 15 or
-              more panels; other areas can use pallet shipping.)
+              Pleasanton and Walnut Creek.
             </p>
           </section>
 
