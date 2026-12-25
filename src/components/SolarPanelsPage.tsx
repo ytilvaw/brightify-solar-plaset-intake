@@ -133,47 +133,6 @@ export const PRODUCTS: Product[] = [
     datasheet: '/datasheets/trina-tsm-585neg18c.pdf',
   },
   {
-    id: 'trina-tsm-610neg19rc',
-    brand: 'Trina Solar',
-    model: 'TSM-610NEG19RC.20',
-    name: 'Vertex 610W Bifacial',
-    watt: 610,
-    eff: '22.58%',
-    tech: 'N-Type TOPCon',
-    dims: '2382×1134×30 mm',
-    weight: '33.7 kg',
-    use: 'com',
-    productWarranty: '12 yr',
-    powerWarranty: '30 yr',
-    price: 195.20,    // ($0.22 + $0.10) × 610
-    pricePerW: '$0.32/W',
-    art: 'silver',
-    image: '/panels/trina-tsm-610neg19rc.jpg',
-    tags: ['topcon', 'bifacial', 'commercial'],
-    flag: 'Max power',
-    datasheet: '/datasheets/trina-tsm-610neg19rc.pdf',
-  },
-  {
-    id: 'canadian-cs6w-585tb',
-    brand: 'Canadian Solar',
-    model: 'CS6W-585TB-AG',
-    name: 'HiKu6 585W Bifacial',
-    watt: 585,
-    eff: '22.6%',
-    tech: 'N-Type TOPCon',
-    dims: '2278×1134×30 mm',
-    weight: '32.3 kg',
-    use: 'com',
-    productWarranty: '12 yr',
-    powerWarranty: '30 yr',
-    price: 187.20,    // ($0.22 + $0.10) × 585
-    pricePerW: '$0.32/W',
-    art: 'silver',
-    image: '/panels/canadian-cs6w-585tb.jpg',
-    tags: ['topcon', 'bifacial', 'commercial'],
-    datasheet: '/datasheets/canadian-cs6w-585tb.pdf',
-  },
-  {
     id: 'ja-jam54d40-455lb',
     brand: 'JA Solar',
     model: 'JAM54D40-455/LB',
@@ -235,46 +194,6 @@ export const PRODUCTS: Product[] = [
     datasheet: '/datasheets/ht-saae-455.pdf',
   },
   {
-    id: 'ht-ht54-18x-f-435',
-    brand: 'HT-SAAE',
-    model: 'HT54-18X(ND)-F-435',
-    name: 'Full Black 435W',
-    watt: 435,
-    eff: '21.8%',
-    tech: 'N-Type TOPCon',
-    dims: '1722×1134×30 mm',
-    weight: '22.0 kg',
-    use: 'res',
-    productWarranty: '25 yr',
-    powerWarranty: '30 yr',
-    price: 141.38,    // ($0.225 + $0.10) × 435
-    pricePerW: '$0.325/W',
-    art: 'allblack',
-    image: '/panels/ht-saae-435.jpg',
-    tags: ['topcon', 'bifacial', 'allblack'],
-    datasheet: '/datasheets/ht-saae-435.pdf',
-  },
-  {
-    id: 'huasun-hsn-210r-b96dsn440',
-    brand: 'Huasun',
-    model: 'HSN-210R-B96DSN440',
-    name: 'Himalaya 440W HJT',
-    watt: 440,
-    eff: '22.0%',
-    tech: 'HJT (Heterojunction)',
-    dims: '1762×1134×30 mm',
-    weight: '21.8 kg',
-    use: 'res',
-    productWarranty: '15 yr',
-    powerWarranty: '30 yr',
-    price: 143.00,    // ($0.225 + $0.10) × 440
-    pricePerW: '$0.325/W',
-    art: 'allblack',
-    image: '/panels/huasun-440hjt.jpg',
-    tags: ['hjt', 'bifacial', 'allblack'],
-    datasheet: '/datasheets/huasun-440hjt.pdf',
-  },
-  {
     id: 'jinko-jkm585n-72hl4-bdv',
     brand: 'Jinko Solar',
     model: 'JKM585N-72HL4-BDV',
@@ -318,26 +237,6 @@ export const PRODUCTS: Product[] = [
   // ---- New inventory (added from spec sheets) ----
 
   {
-    id: 'risen-rsm96-11-475bndg',
-    brand: 'Risen Energy',
-    model: 'RSM96-11-475BNDG',
-    name: 'RSM96-11-475 475W',
-    watt: 475,
-    eff: '23.8%',
-    tech: 'N-Type TOPCon',
-    dims: '1762×1134×30 mm',
-    weight: '21.5 kg',
-    use: 'res',
-    productWarranty: '15 yr',
-    powerWarranty: '30 yr',
-    price: 142.50,    // $0.30 × 475
-    pricePerW: '$0.30/W',
-    art: 'silver',
-    image: '/panels/risen-rsm96-475.jpg',
-    tags: ['topcon', 'bifacial'],
-    datasheet: '/datasheets/risen-rsm96-11-475bndg.pdf',
-  },
-  {
     id: 'ja-jam54d41-lr-455w',
     brand: 'JA Solar',
     model: 'JAM54D41/LR 440-455W',
@@ -376,26 +275,6 @@ export const PRODUCTS: Product[] = [
     image: '/panels/ja-jam54d41-465.jpg',
     tags: ['topcon', 'bifacial', 'allblack'],
     datasheet: '/datasheets/ja-jam54d41-lr-465w.pdf',
-  },
-  {
-    id: 'ja-jam72d40-mb-595w',
-    brand: 'JA Solar',
-    model: 'JAM72D40/MB 580-605W',
-    name: 'DeepBlue 4.0 Pro 595W',
-    watt: 595,
-    eff: '21.8%',
-    tech: 'N-Type TOPCon',
-    dims: '2278×1134×30 mm',
-    weight: '31.8 kg',
-    use: 'com',
-    productWarranty: '12 yr',
-    powerWarranty: '30 yr',
-    price: 196.35,    // $0.33 × 595
-    pricePerW: '$0.33/W',
-    art: 'allblack',
-    image: '/panels/ja-jam72d40-595.jpg',
-    tags: ['topcon', 'bifacial', 'allblack', 'commercial'],
-    datasheet: '/datasheets/ja-jam72d40-mb-595w.pdf',
   },
   {
     id: 'jinko-jkm470n-48ql6-db',
@@ -476,27 +355,6 @@ export const PRODUCTS: Product[] = [
     image: '/panels/trina-tsm-neg9rc27-440.jpg',
     tags: ['topcon', 'bifacial'],
     datasheet: '/datasheets/trina-tsm-neg9rc27-440w.pdf',
-  },
-  {
-    id: 'qcells-qpeak-duo-blk-ml-g10-410',
-    brand: 'Qcells',
-    model: 'Q.PEAK DUO BLK ML-G10+ 410',
-    name: 'Q.PEAK DUO BLK ML-G10+ 410W',
-    watt: 410,
-    eff: '21.0%',
-    tech: 'Mono PERC',
-    dims: '1879×1045×32 mm',
-    weight: '22.0 kg',
-    use: 'res',
-    productWarranty: '25 yr',
-    powerWarranty: '25 yr',
-    price: 198,
-    pricePerW: '$0.48/W',
-    art: 'allblack',
-    image: '/panels/qcells-qpeak-duo-blk-410.jpg',
-    tags: ['allblack'],
-    flag: 'Popular',
-    datasheet: '/datasheets/qcells-qpeak-duo-blk-410.pdf',
   },
 ];
 
@@ -649,7 +507,7 @@ export default function SolarPanelsPage() {
           </div>
           <h1 className="cat-title">Solar Panels for Sale in the Bay Area</h1>
           <CategoryIntro>
-            Brightify Solar sells 400–610 W solar panels from Sunplus, Risen Energy, HT-SAAE, Huasun, Trina Solar, Znshine Solar, JA Solar, Jinko Solar, Canadian Solar and Qcells. Pickup is available in Milpitas and Newark in the Bay Area, with nationwide pallet shipping. Retail orders have no minimum quantity, and panel prices are tiered by quantity: 20 or more, 10 to 19, and fewer than 10. See Bay Area pickup details and the retail price list for current prices.
+            Brightify Solar sells 435–585 W solar panels from Sunplus, Risen Energy, HT-SAAE, Trina Solar, Znshine Solar, JA Solar and Jinko Solar. Pickup is available in Milpitas and Newark in the Bay Area, with nationwide pallet shipping. Retail panel orders have a minimum of 10 panels, and wholesale orders have a minimum of one pallet. Panel prices are tiered by quantity: 20 or more, and 10 to 19. See Bay Area pickup details and the retail price list for current prices.
           </CategoryIntro>
           <p className="cat-sub">
             <a href="/bay-area-solar-panels">Bay Area solar panels and local pickup</a>
@@ -689,7 +547,7 @@ export default function SolarPanelsPage() {
           border: '1px solid rgba(224,106,44,0.22)', borderRadius: '8px',
           padding: '8px 14px', margin: 0,
         }}>
-          Retail orders have no minimum quantity. Panel prices are tiered by quantity: 20 or more, 10 to 19, and fewer than 10. See our <a href="/price-list" style={{ color: 'var(--ink-2)', textDecoration: 'underline' }}>price list</a> for current prices.
+          Retail panel orders have a minimum of 10 panels, and wholesale orders have a minimum of one pallet. Panel prices are tiered by quantity: 20 or more, and 10 to 19. See our <a href="/price-list" style={{ color: 'var(--ink-2)', textDecoration: 'underline' }}>price list</a> for current prices.
         </p>
       </div>
 

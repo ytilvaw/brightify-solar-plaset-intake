@@ -5,7 +5,7 @@
 Brightify Solar supplies equipment and permit design. Turnkey solar and battery installation is handled by its sister company, Brightify Solar Energy, at https://brightifysolarenergy.com.
 
 ## Solar equipment
-- [Solar panels](https://brightifysolar.com/solar-panels): 400–610 W residential and commercial modules from Sunplus, Risen Energy, HT-SAAE, Huasun, Trina Solar, Znshine Solar, JA Solar, Jinko Solar, Canadian Solar and Qcells. Retail orders have no minimum quantity; prices are tiered by quantity (20 or more, 10 to 19, fewer than 10)
+- [Solar panels](https://brightifysolar.com/solar-panels): 435–585 W residential and commercial modules from Sunplus, Risen Energy, HT-SAAE, Trina Solar, Znshine Solar, JA Solar and Jinko Solar. Retail panel orders have a minimum of 10 panels; prices are tiered by quantity (20 or more, 10 to 19)
 - [Solar inverters](https://brightifysolar.com/inverters): string, micro and hybrid inverters
 - [Solar batteries](https://brightifysolar.com/batteries): LiFePO4 and NMC storage from RUiXU, EG4, LG, Tesla, Dawnice, Enphase and EcoFlow
 - [Racking and mounting](https://brightifysolar.com/racking): SnapNRack rails, clamps, anchors and roof attachments
@@ -15,10 +15,10 @@ Brightify Solar supplies equipment and permit design. Turnkey solar and battery 
 ## Bay Area pickup and buying
 - [Bay Area solar panels and local pickup](https://brightifysolar.com/bay-area-solar-panels): pickup and shipping information for Bay Area buyers
 - [FAQ](https://brightifysolar.com/faq): common questions about orders, pickup, shipping, plansets and installation
-- [Retail price list](https://brightifysolar.com/price-list): retail solar panel, inverter, battery and racking prices. Retail orders have no minimum quantity
+- [Retail price list](https://brightifysolar.com/price-list): retail solar panel, inverter, battery and racking prices. Retail panel orders have a minimum of 10 panels
 - [Contact and pickup details](https://brightifysolar.com/contact): call ahead so the order is staged before pickup at 1122 Traughber St, Milpitas, CA 95035
 - [Installer pricing and pallet supply](https://brightifysolar.com/installers): wholesale pricing for contractors and installers, available on request
-- [Trade and wholesale supply](https://brightifysolar.com/trade): wholesale pricing for contractors, resellers and volume buyers, available on request
+- [Trade and wholesale supply](https://brightifysolar.com/trade): wholesale pricing for contractors, resellers and volume buyers, available on request; wholesale minimum order is one pallet
 
 ## Permit plansets
 - [Solar permit plansets](https://brightifysolar.com/design): AHJ-ready residential PV, PV + battery and commercial plansets for all 50 states. $299 for solar-only, $399 for solar + battery

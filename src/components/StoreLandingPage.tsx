@@ -197,17 +197,6 @@ const FEATURED_PANELS: FeaturedPanel[] = [
     flag: 'Best seller',
   },
   {
-    key: 'trina-tsm-610neg19rc',
-    brand: 'Trina Solar',
-    name: 'Vertex 610W Bifacial',
-    image: '/panels/trina-tsm-610neg19rc.jpg',
-    watt: 610,
-    eff: '22.58%',
-    tech: 'N-Type TOPCon',
-    price: 195.20,
-    flag: 'Max power',
-  },
-  {
     key: 'ja-jam54d40-455lb',
     brand: 'JA Solar',
     name: 'DeepBlue 4.0 455W',
@@ -217,17 +206,6 @@ const FEATURED_PANELS: FeaturedPanel[] = [
     tech: 'N-Type TOPCon',
     price: 154.70,
     flag: 'High efficiency',
-  },
-  {
-    key: 'qcells-qpeak-duo-blk-ml-g10-410',
-    brand: 'Qcells',
-    name: 'Q.PEAK DUO BLK ML-G10+ 410W',
-    image: '/panels/qcells-qpeak-duo-blk-410.jpg',
-    watt: 410,
-    eff: '21.0%',
-    tech: 'Mono PERC',
-    price: 198,
-    flag: 'Popular',
   },
 ];
 
