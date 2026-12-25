@@ -15,7 +15,7 @@ export default function TradePage() {
           <p className="info-lead">
             Brightify Solar works with contractors, resellers and volume buyers who need pallet
             quantities of modules, inverters, batteries and racking, plus permit plansets when the
-            job needs a stamped design package. Wholesale pricing is available on request.
+            job needs a stamped design package. Wholesale pricing is available on request, and the wholesale minimum order is one pallet.
           </p>
           <section className="info-grid">
             <article>

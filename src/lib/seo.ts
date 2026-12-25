@@ -78,7 +78,7 @@ export const STATIC_SEO: Record<string, PageSeo> = {
   '/solar-panels': withCrumbs(
     '/solar-panels',
     'Buy Solar Panels in the Bay Area – Pallet Pricing | Brightify',
-    'Buy 400–610W solar panels from Trina, JA Solar, Jinko, Qcells, Risen and more. Bay Area pickup in Milpitas and Newark, pallet pricing and pallet shipping.',
+    'Buy 435–585W solar panels from Trina, JA Solar, Jinko, Risen and more. Bay Area pickup in Milpitas and Newark, pallet pricing and pallet shipping.',
     [
       { name: 'Home', path: '/' },
       { name: 'Solar Panels', path: '/solar-panels' },
@@ -209,7 +209,7 @@ export const STATIC_SEO: Record<string, PageSeo> = {
   '/bay-area-solar-panels': withCrumbs(
     '/bay-area-solar-panels',
     'Bay Area Solar Panels – Pickup in Milpitas | Brightify Solar',
-    'Buy solar panels in the Bay Area from Brightify Solar in Milpitas. Trina, JA Solar, Jinko, Qcells and more, with local pickup in Milpitas and Newark.',
+    'Buy solar panels in the Bay Area from Brightify Solar in Milpitas. Trina, JA Solar, Jinko and more, with local pickup in Milpitas and Newark.',
     [
       { name: 'Home', path: '/' },
       { name: 'Bay Area Solar Panels', path: '/bay-area-solar-panels' },

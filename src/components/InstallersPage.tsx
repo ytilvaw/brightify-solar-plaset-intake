@@ -30,7 +30,7 @@ export default function InstallersPage() {
               <h2>Wholesale pricing</h2>
               <p>
                 A separate wholesale price list is available on request for contractors and
-                installers. Call, WhatsApp or email to request wholesale pricing. Unit wholesale
+                installers, and the wholesale minimum order is one pallet. Call, WhatsApp or email to request wholesale pricing. Unit wholesale
                 prices are not published on this page.
               </p>
             </article>

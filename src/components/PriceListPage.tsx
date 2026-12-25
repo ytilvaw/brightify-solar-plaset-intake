@@ -38,11 +38,11 @@ export default function PriceListPage() {
             <span className="here">Retail Price List</span>
           </div>
           <p className="info-kicker">Retail price list</p>
-          <h1>Retail price — No minimum quantity — Pickup from Milpitas / Newark</h1>
+          <h1>Retail price — Minimum order 10 panels — Pickup from Milpitas / Newark</h1>
           <p className="info-lead">
-            These are current listed retail prices from the Brightify Solar catalog. Retail orders
-            have no minimum quantity. Panel prices are tiered by quantity: 20 or more, 10 to 19, and
-            fewer than 10. Estimated pallet shipping is $300 per pallet within California, $450 to Texas,
+            These are current listed retail prices from the Brightify Solar catalog. Retail panel orders
+            have a minimum of 10 panels. Panel prices are tiered by quantity: 20 or more and
+            10 to 19. Estimated pallet shipping is $300 per pallet within California, $450 to Texas,
             $550 to the East Coast and $600 to Florida. Tax not included. Stock changes daily, so
             confirm availability before ordering.
           </p>

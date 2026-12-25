@@ -44,9 +44,8 @@ export default function BayAreaSolarPanelsPage() {
           <section className="seo-hub-section">
             <h2>Which solar panel brands do you carry?</h2>
             <p>
-              Our solar panel catalog lists 22 modules from 400 W to 610 W, from Sunplus, Risen
-              Energy, HT-SAAE, Huasun, Trina Solar, Znshine Solar, JA Solar, Jinko Solar, Canadian
-              Solar and Qcells. Options include N-Type TOPCon, HJT, all-black and bifacial panels
+              Our solar panel catalog lists 15 modules from 435 W to 585 W, from Sunplus, Risen
+              Energy, HT-SAAE, Trina Solar, Znshine Solar, JA Solar, Jinko Solar. Options include N-Type TOPCon, HJT, all-black and bifacial panels
               for residential and commercial use. Each product page lists the model, wattage,
               efficiency, dimensions, weight and a spec sheet.
             </p>
@@ -73,8 +72,7 @@ export default function BayAreaSolarPanelsPage() {
           <section className="seo-hub-section">
             <h2>Can I buy single solar panels, or only pallets?</h2>
             <p>
-              Yes, you can buy single solar panels. Retail orders have no minimum quantity, and
-              panel prices are tiered by quantity: 20 or more, 10 to 19, and fewer than 10 panels.
+              No. Retail panel orders have a minimum of 10 panels, and wholesale orders have a minimum of one pallet. Panel prices are tiered by quantity: 20 or more, and 10 to 19 panels.
               See our <a href="/price-list">retail price list</a> for current prices. Contractors
               and installers can ask for wholesale pricing.
             </p>

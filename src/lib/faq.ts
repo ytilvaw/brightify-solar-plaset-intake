@@ -17,7 +17,7 @@ export const SITE_FAQS: FaqEntry[] = [
   {
     question: 'Can I buy single solar panels, or do I have to buy a full pallet?',
     answer:
-      'Yes, you can buy single solar panels. Our retail price list has no minimum quantity, and panel prices are tiered by quantity: 20 or more, 10 to 19, and fewer than 10 panels. See brightifysolar.com/price-list for current retail prices.',
+      'No. Retail panel orders have a minimum of 10 panels, and wholesale orders have a minimum of one pallet. Panel prices are tiered by quantity: 20 or more, and 10 to 19 panels. See brightifysolar.com/price-list for current retail prices.',
   },
   {
     question: 'Where can I pick up my order in the Bay Area?',
@@ -32,7 +32,7 @@ export const SITE_FAQS: FaqEntry[] = [
   {
     question: 'Which solar panel brands does Brightify Solar carry?',
     answer:
-      'Our catalog lists solar panels from Sunplus, Risen Energy, HT-SAAE, Huasun, Trina Solar, Znshine Solar, JA Solar, Jinko Solar, Canadian Solar and Qcells, in 400 W to 610 W models.',
+      'Our catalog lists solar panels from Sunplus, Risen Energy, HT-SAAE, Trina Solar, Znshine Solar, JA Solar and Jinko Solar, in 435 W to 585 W models.',
   },
   {
     question: 'Are the solar panels authentic, and how can I check?',
