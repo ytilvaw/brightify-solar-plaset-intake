@@ -513,6 +513,10 @@ export default function SolarPanelsPage() {
             <a href="/bay-area-solar-panels">Bay Area solar panels and local pickup</a>
             {' · '}
             <a href="/price-list">Retail price list</a>
+            {' · '}
+            <a href="/guides/ja-solar-vs-trina-vs-jinko-bay-area">Compare JA Solar, Trina and Jinko panels →</a>
+            {' · '}
+            <a href="/guides">Bay Area buying guides →</a>
           </p>
         </div>
       </section>
@@ -567,6 +571,14 @@ export default function SolarPanelsPage() {
           </div>
         </div>
       </section>
+
+      <div className="wrap" style={{ paddingTop: '8px', paddingBottom: '8px' }}>
+        <p className="cat-sub">
+          <a href="/guides/ja-solar-vs-trina-vs-jinko-bay-area">Compare JA Solar, Trina and Jinko panels →</a>
+          {' · '}
+          <a href="/guides">Bay Area buying guides →</a>
+        </p>
+      </div>
 
       <section className="help">
         <div className="cta-sun"></div>

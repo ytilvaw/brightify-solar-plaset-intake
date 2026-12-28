@@ -86,6 +86,31 @@ export default function BayAreaSolarPanelsPage() {
               Fremont, Newark, Cupertino, Mountain View, Palo Alto, Oakland, Hayward, Livermore,
               Pleasanton and Walnut Creek.
             </p>
+            <ul className="seo-hub-list">
+              <li>
+                <a href="/guides/south-bay-solar-panels">South Bay</a> solar panels: buying and
+                pickup guide
+              </li>
+              <li>
+                <a href="/guides/east-bay-solar-panels">East Bay</a> solar panels: buying and pickup
+                guide
+              </li>
+              <li>
+                <a href="/guides/peninsula-solar-panels">Peninsula</a> solar panels: buying and
+                pickup guide
+              </li>
+            </ul>
+            <p>
+              Compare brands:{' '}
+              <a href="/guides/ja-solar-vs-trina-vs-jinko-bay-area">
+                JA Solar vs Trina vs Jinko solar panels
+              </a>
+              {' · '}
+              <a href="/guides/tesla-powerwall-3-vs-eg4-battery-bay-area">
+                Tesla Powerwall 3 vs EG4 batteries
+              </a>
+              . <a href="/guides">All guides</a>
+            </p>
           </section>
 
           <section className="seo-hub-section">

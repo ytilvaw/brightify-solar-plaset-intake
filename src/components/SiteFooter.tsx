@@ -62,6 +62,7 @@ export default function SiteFooter() {
             <li><a href="/about">About</a></li>
             <li><a href="/contact">Contact</a></li>
             <li><a href="/faq">FAQ</a></li>
+            <li><a href="/guides">Guides</a></li>
             <li><a href="/trade">Trade &amp; wholesale</a></li>
             <li><a href="/installers">Contractor pricing</a></li>
             <li><a href="https://wa.me/14084643739">WhatsApp us</a></li>

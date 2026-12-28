@@ -23,7 +23,10 @@ import InstallersPage from './components/InstallersPage'
 import PriceListPage from './components/PriceListPage'
 import BayAreaSolarPanelsPage from './components/BayAreaSolarPanelsPage'
 import FaqPage from './components/FaqPage'
+import GuidesHubPage from './components/GuidesHubPage'
+import GuidePage from './components/GuidePage'
 import NotFoundPage from './components/NotFoundPage'
+import { getGuideByPath } from './lib/guides'
 import SeoHead from './components/SeoHead'
 import SiteHeader from './components/SiteHeader'
 import SiteFooter from './components/SiteFooter'
@@ -76,6 +79,11 @@ function RouteView() {
   if (pathname === '/price-list') return <PriceListPage />
   if (pathname === '/bay-area-solar-panels') return <BayAreaSolarPanelsPage />
   if (pathname === '/faq') return <FaqPage />
+  if (pathname === '/guides') return <GuidesHubPage />
+  if (pathname.startsWith('/guides/')) {
+    const guide = getGuideByPath(pathname)
+    return guide ? <GuidePage guide={guide} /> : <NotFoundPage />
+  }
   if (pathname === '/') return <StoreLandingPage />
   return <NotFoundPage />
 }

@@ -25,6 +25,14 @@ Brightify Solar supplies equipment and permit design. Turnkey solar and battery 
 - [Planset intake](https://brightifysolar.com/planset)
 - [Solar roof evaluation](https://brightifysolar.com/roof)
 
+## Guides
+- [Bay Area solar panel buying guides](https://brightifysolar.com/guides): index of regional buying and pickup guides and brand comparisons
+- [South Bay solar panels: buying and pickup guide](https://brightifysolar.com/guides/south-bay-solar-panels): Milpitas, San Jose, Santa Clara, Sunnyvale, Cupertino, Mountain View
+- [East Bay solar panels: buying and pickup guide](https://brightifysolar.com/guides/east-bay-solar-panels): Fremont, Newark, Hayward, Oakland, Berkeley, Livermore, Pleasanton, Walnut Creek
+- [Peninsula solar panels: buying and pickup guide](https://brightifysolar.com/guides/peninsula-solar-panels): Palo Alto, Redwood City, San Mateo, San Carlos, Menlo Park, San Francisco
+- [JA Solar vs Trina vs Jinko solar panels](https://brightifysolar.com/guides/ja-solar-vs-trina-vs-jinko-bay-area): model, wattage, efficiency, warranty and listed retail price comparison
+- [Tesla Powerwall 3 vs EG4 batteries](https://brightifysolar.com/guides/tesla-powerwall-3-vs-eg4-battery-bay-area): capacity, chemistry, warranty and listed retail price comparison
+
 ## Pickup, delivery and shipping
 - Pickup from Milpitas / Newark, CA. Call ahead so the order is staged before pickup at 1122 Traughber St, Milpitas, CA 95035
 - Nationwide pallet shipping. Estimated pallet shipping: California $300, Texas $450, East Coast $550, Florida $600 per pallet

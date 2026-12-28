@@ -340,6 +340,9 @@ function Explore() {
         <div className="explore-grid">
           {CATEGORIES.map((c) => <CategoryTile key={c.key} c={c} />)}
         </div>
+        <p className="guide-home-link">
+          <a href="/guides">Bay Area buying guides →</a>
+        </p>
       </div>
     </section>
   );
