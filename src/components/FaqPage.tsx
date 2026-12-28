@@ -44,6 +44,16 @@ function FaqAnswer({ question, answer }: { question: string; answer: string }) {
       </p>
     )
   }
+  if (
+    question === 'Where can I pick up my order in the Bay Area?' ||
+    question === 'Do you ship solar panels and equipment?'
+  ) {
+    return (
+      <p>
+        {answer} See our <a href="/guides">Bay Area buying guides</a>.
+      </p>
+    )
+  }
   return <p>{answer}</p>
 }
 

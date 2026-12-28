@@ -149,6 +149,14 @@
       "destination": "/faq.html"
     },
     {
+      "source": "/guides",
+      "destination": "/guides.html"
+    },
+    {
+      "source": "/guides/:slug",
+      "destination": "/guides/:slug.html"
+    },
+    {
       "source": "/cart",
       "destination": "/cart.html"
     },

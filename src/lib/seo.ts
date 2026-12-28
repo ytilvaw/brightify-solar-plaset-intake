@@ -1,6 +1,18 @@
 import { OG_IMAGE, SITE_GRAPH_JSON_LD, SITE_URL } from './business'
 import { DESIGN_FAQS, SITE_FAQS, faqPageJsonLd } from './faq'
 import {
+  BATTERY_COMPARE_GUIDE,
+  EAST_BAY_GUIDE,
+  GUIDE_PATHS,
+  GUIDES_HUB,
+  GUIDES_HUB_JSON_LD,
+  GUIDES_UPDATED_ISO,
+  PANEL_COMPARE_GUIDE,
+  PENINSULA_GUIDE,
+  SOUTH_BAY_GUIDE,
+  getGuideByPath,
+} from './guides'
+import {
   ALL_PRODUCTS,
   getProductBySlug,
   productAbsoluteUrl,
@@ -225,6 +237,77 @@ export const STATIC_SEO: Record<string, PageSeo> = {
     ],
     [faqPageJsonLd('https://brightifysolar.com/faq#faq', 'https://brightifysolar.com/faq', SITE_FAQS)],
   ),
+  '/guides': withCrumbs(
+    '/guides',
+    GUIDES_HUB.title,
+    GUIDES_HUB.description,
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Guides', path: '/guides' },
+    ],
+    [GUIDES_HUB_JSON_LD],
+    { robots: 'index, follow' },
+  ),
+  '/guides/south-bay-solar-panels': withCrumbs(
+    SOUTH_BAY_GUIDE.path,
+    SOUTH_BAY_GUIDE.title,
+    SOUTH_BAY_GUIDE.description,
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Guides', path: '/guides' },
+      { name: 'South Bay Solar Panels', path: SOUTH_BAY_GUIDE.path },
+    ],
+    SOUTH_BAY_GUIDE.jsonLd,
+    { robots: 'index, follow', ogType: 'article' },
+  ),
+  '/guides/east-bay-solar-panels': withCrumbs(
+    EAST_BAY_GUIDE.path,
+    EAST_BAY_GUIDE.title,
+    EAST_BAY_GUIDE.description,
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Guides', path: '/guides' },
+      { name: 'East Bay Solar Panels', path: EAST_BAY_GUIDE.path },
+    ],
+    EAST_BAY_GUIDE.jsonLd,
+    { robots: 'index, follow', ogType: 'article' },
+  ),
+  '/guides/peninsula-solar-panels': withCrumbs(
+    PENINSULA_GUIDE.path,
+    PENINSULA_GUIDE.title,
+    PENINSULA_GUIDE.description,
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Guides', path: '/guides' },
+      { name: 'Peninsula Solar Panels', path: PENINSULA_GUIDE.path },
+    ],
+    PENINSULA_GUIDE.jsonLd,
+    { robots: 'index, follow', ogType: 'article' },
+  ),
+  '/guides/ja-solar-vs-trina-vs-jinko-bay-area': withCrumbs(
+    PANEL_COMPARE_GUIDE.path,
+    PANEL_COMPARE_GUIDE.title,
+    PANEL_COMPARE_GUIDE.description,
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Guides', path: '/guides' },
+      { name: 'JA Solar vs Trina vs Jinko', path: PANEL_COMPARE_GUIDE.path },
+    ],
+    PANEL_COMPARE_GUIDE.jsonLd,
+    { robots: 'index, follow', ogType: 'article' },
+  ),
+  '/guides/tesla-powerwall-3-vs-eg4-battery-bay-area': withCrumbs(
+    BATTERY_COMPARE_GUIDE.path,
+    BATTERY_COMPARE_GUIDE.title,
+    BATTERY_COMPARE_GUIDE.description,
+    [
+      { name: 'Home', path: '/' },
+      { name: 'Guides', path: '/guides' },
+      { name: 'Tesla Powerwall 3 vs EG4', path: BATTERY_COMPARE_GUIDE.path },
+    ],
+    BATTERY_COMPARE_GUIDE.jsonLd,
+    { robots: 'index, follow', ogType: 'article' },
+  ),
 }
 
 export function productSeo(product: CatalogProduct): PageSeo {
@@ -268,6 +351,9 @@ export function getSeoForPath(pathname: string): PageSeo {
   if (path.startsWith('/design')) return STATIC_SEO['/design']
   if (path.startsWith('/planset')) return STATIC_SEO['/planset']
   if (path.startsWith('/roof')) return STATIC_SEO['/roof']
+  if (path.startsWith('/guides/')) {
+    return getGuideByPath(path) ? STATIC_SEO[path] ?? notFoundSeo() : notFoundSeo()
+  }
   return STATIC_SEO[path] ?? notFoundSeo()
 }
 
@@ -292,6 +378,7 @@ export function getPrerenderPaths(): string[] {
     '/price-list',
     '/bay-area-solar-panels',
     '/faq',
+    ...GUIDE_PATHS,
     ...ALL_PRODUCTS.map((p) => `/products/${p.slug}`),
   ]
 }
@@ -300,8 +387,8 @@ export function getSitemapPaths(): string[] {
   return getPrerenderPaths().filter((path) => path !== '/search' && path !== '/cart')
 }
 
-export function getSitemapLastmod(_path: string): string {
-  return CONTENT_LASTMOD
+export function getSitemapLastmod(path: string): string {
+  return GUIDE_PATHS.includes(path) ? GUIDES_UPDATED_ISO : CONTENT_LASTMOD
 }
 
 export function escapeHtml(value: string): string {
